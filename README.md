@@ -56,7 +56,10 @@ collapses to a menu button below 1024px.
 
 The hero is a two-column grid: copy and lookup card on the left, a 300×600
 rail ad on the right. Below 1024px the rail ad is hidden and the banner slot
-keeps the full width.
+keeps the full width. Below 768px the banner moves above the page title, so it
+sits directly under the header, and the lookup card switches to the ZIP Code
+page's phone layout: a compact field with the Find code button stacked full
+width underneath instead of sitting inside the field.
 
 ## Data
 

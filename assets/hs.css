@@ -1041,6 +1041,37 @@
   .chapter-grid{grid-template-columns:minmax(0,1fr)}
   .hs-code{font-size:23px}
   .hs-tool{padding:18px}
+  /* The rail ad is hidden below 1024px, so on a phone the banner slot takes
+     its place directly under the header. Flex order lifts it above the page
+     title without moving markup. */
+  .hs-hero-copy{display:flex;flex-direction:column}
+  .hs-hero-copy > *{min-width:0}
+  .hs-ad{order:-1;margin-top:0;margin-bottom:20px}
+  /* Below the two-column hero the card is the only thing on screen, so the
+     inset button and its 64px of reserved space cost more than they save.
+     Stack the button under the field and tighten the field, the same way the
+     ZIP Code search card does on a phone. */
+  .hs-input-wrap{position:static}
+  /* One line is enough for a phone: the field is a single search term, and a
+     three-row box pushed the button past the fold. Keep it a textarea so the
+     markup, the label association and Enter-to-submit stay as they are, and
+     scroll horizontally once a long description runs past the edge. */
+  .hs-textarea{
+    height:44px;min-height:44px;padding:0 13px;line-height:42px;
+    overflow-x:auto;overflow-y:hidden;white-space:nowrap;
+  }
+  .hs-action{position:static;margin-top:8px}
+  .hs-action .btn{width:100%}
+  .hs-tool{border-radius:12px;padding:14px}
+  .hs-ctx-head{margin-bottom:11px}
+  .hs-ctx-sub{margin-top:2px;font-size:12px;line-height:1.45}
+  .hs-opt-row{gap:10px 24px;margin-bottom:12px}
+  .hs-label{margin-bottom:6px}
+  .hs-field-head{margin-bottom:6px}
+  .hs-tool-meta{gap:6px 14px;margin-top:8px}
+  .hs-hint{font-size:11.5px;line-height:1.45}
+  .hs-examples{gap:5px}
+  .hs-tool-bottom{margin-top:12px;padding-top:12px}
   .hs-results-title h2{font-size:26px}
   .hs-faq h2{font-size:26px}
   .hs-panel-copy h2{font-size:22px}

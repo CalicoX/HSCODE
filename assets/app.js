@@ -133,6 +133,30 @@
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
+  // Below 768px the stylesheet collapses the search field to one line, which
+  // matches a phone search box. The input handlers follow the same breakpoint
+  // so a line break never lands somewhere it cannot be seen.
+  function singleLineSearch() {
+    return window.matchMedia('(max-width: 767px)').matches;
+  }
+
+  // The full placeholder describes three kinds of input and runs past the edge
+  // of a one-line phone field, which reads as broken. Swap in a shorter one
+  // for that layout and restore the long one above it.
+  var searchPlaceholderMQ = window.matchMedia('(max-width: 767px)');
+  var searchPlaceholderLong = el.input.getAttribute('placeholder') || '';
+  function syncSearchPlaceholder() {
+    var short = el.input.getAttribute('data-placeholder-short');
+    if (!short) return;
+    el.input.placeholder = searchPlaceholderMQ.matches ? short : searchPlaceholderLong;
+  }
+  syncSearchPlaceholder();
+  if (typeof searchPlaceholderMQ.addEventListener === 'function') {
+    searchPlaceholderMQ.addEventListener('change', syncSearchPlaceholder);
+  } else if (typeof searchPlaceholderMQ.addListener === 'function') {
+    searchPlaceholderMQ.addListener(syncSearchPlaceholder);
+  }
+
   function toast(message, isError) {
     el.toast.innerHTML = (isError ? ICON.alert : ICON.check) + '<span></span>';
     el.toast.querySelector('span').textContent = message;
@@ -1369,15 +1393,22 @@
   });
 
   el.input.addEventListener('input', function () {
+    // Below 768px the field renders as a single line, so a pasted line break
+    // would hide everything after it. Flatten it to a space instead.
+    if (singleLineSearch() && el.input.value.indexOf('\n') !== -1) {
+      el.input.value = el.input.value.replace(/\s*\n+\s*/g, ' ');
+    }
     if (!el.error.hidden) clearError();
   });
 
   el.input.addEventListener('keydown', function (event) {
-    if (event.key === 'Enter' && !event.shiftKey) {
-      event.preventDefault();
-      if (typeof el.form.requestSubmit === 'function') el.form.requestSubmit();
-      else el.form.dispatchEvent(new Event('submit', { cancelable: true }));
-    }
+    if (event.key !== 'Enter') return;
+    // A single-line field has no room for a second line, so Shift+Enter
+    // submits there too rather than inserting an invisible break.
+    if (event.shiftKey && !singleLineSearch()) return;
+    event.preventDefault();
+    if (typeof el.form.requestSubmit === 'function') el.form.requestSubmit();
+    else el.form.dispatchEvent(new Event('submit', { cancelable: true }));
   });
 
   document.getElementById('edit-search').addEventListener('click', focusSearch);
