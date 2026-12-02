@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-border Tools — HS, HTS and ZIP Code Lookup | 17TRACK</title>
+<meta name="description" content="Every 17TRACK cross-border lookup in one place: find six-digit HS codes, confirm U.S. HTS lines, and look up US ZIP codes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23003a9b'/%3E%3Ctext x='16' y='22' font-family='Arial,Helvetica,sans-serif' font-size='15' font-weight='700' fill='%23ffffff' text-anchor='middle'%3E17%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/hs.css">
+<link rel="stylesheet" href="assets/tools.css">
+</head>
+<body id="top">
+<div class="notice">
+  <div class="shell notice-inner">
+    <span class="notice-msg">
+      <span class="notice-i" aria-hidden="true">i</span>
+      <span>Demo dataset, not an official tariff source. Confirm every code before you file a customs declaration.</span>
+    </span>
+    <a href="#tools">Browse the tools</a>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="shell head-inner">
+    <a class="brand" href="https://www.17track.net/en" aria-label="17TRACK home">
+      <img src="assets/logo-full.svg" alt="17TRACK" width="130" height="21">
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="nav-link" href="https://www.17track.net/en/order-tracking">Order Tracking</a>
+      <a class="nav-link" href="https://www.17track.net/en/returns">17RETURNS</a>
+      <a class="nav-link" href="https://www.17track.net/en/api">API</a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <a class="nav-link" href="https://www.17track.net/en/carriers">Carriers</a>
+      <details class="nav-drop">
+        <summary>Resources</summary>
+        <div class="nav-mega" id="resources-mega">
+          <div class="nav-mega-inner">
+            <div class="nav-mega-list">
+              <a class="nav-mega-item" href="https://www.17track.net/en/widget" data-preview="widget">
+                <span><strong>Tracking Widget</strong><small>Track package in your website</small></span>
+                <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="nav-mega-item" href="https://api.17track.net/en/doc" target="_blank" rel="noreferrer" data-preview="api">
+                <span><strong>API Document</strong><small>Comprehensive guides for seamless integration</small></span>
+                <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="nav-mega-item" href="https://help.17track.net/hc/en-us" target="_blank" rel="noreferrer" data-preview="help">
+                <span><strong>Help center</strong><small>Guide to using our products</small></span>
+                <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="nav-mega-item" href="https://www.17track.net/en/app" data-preview="app">
+                <span><strong>17TRACK Mobile App</strong><small>Track packages in your pocket anytime anywhere</small></span>
+                <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="nav-mega-item is-active" href="tools.html" data-preview="tools" aria-current="page">
+                <span><strong>跨境小工具</strong><small>HS code, HTS code and US ZIP code lookup</small></span>
+                <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+            <div class="nav-mega-preview is-hidden" data-preview-panel="widget">
+              <div class="nav-mega-shot"><img src="https://static.17track.net/www/2026-11/assets/images/nav/tracking_widget_0903.png" alt="" width="1600" height="600" decoding="async"></div>
+              <p>Effortlessly add our powerful, free widget to your website. Allow users to enter tracking numbers to track packages directly on your page.</p>
+              <a class="nav-mega-more" href="https://www.17track.net/en/widget">View more<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </div>
+            <div class="nav-mega-preview is-hidden" data-preview-panel="api">
+              <div class="nav-mega-shot"><img src="https://static.17track.net/www/2026-11/assets/images/nav/api_doc_0903.png" alt="" width="1600" height="600" decoding="async"></div>
+              <p>Access detailed documentation for integrating our API. Find step-by-step guides to simplify the process. Benefit from clear instructions and dedicated tech support.</p>
+              <a class="nav-mega-more" href="https://api.17track.net/en/doc" target="_blank" rel="noreferrer">View more<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </div>
+            <div class="nav-mega-preview is-hidden" data-preview-panel="help">
+              <div class="nav-mega-shot"><img src="https://static.17track.net/www/2026-11/assets/images/nav/help_center_0903.png" alt="" width="1600" height="600" decoding="async"></div>
+              <p>Our Help Center helps you quickly find solutions to common questions. Explore our comprehensive FAQs and helpful guides. Efficiently get the answers you need.</p>
+              <a class="nav-mega-more" href="https://help.17track.net/hc/en-us" target="_blank" rel="noreferrer">View more<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </div>
+            <div class="nav-mega-preview is-hidden" data-preview-panel="app">
+              <div class="nav-mega-shot"><img src="https://static.17track.net/www/2026-11/assets/images/nav/app_0903.png" alt="" width="1600" height="600" decoding="async"></div>
+              <p>Stay updated with real-time tracking for over 2800+ carriers in 33 languages. Receive timely notifications and enjoy a seamless user experience with 120 tracking accuracy.</p>
+              <a class="nav-mega-more" href="https://www.17track.net/en/app">View more<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </div>
+            <div class="nav-mega-preview" data-preview-panel="tools">
+              <div class="nav-mega-shot"><img src="assets/nav/zip-code-nav.jpg" alt="" width="1600" height="600" decoding="async"></div>
+              <p>All the cross-border lookup tools in one place: HS code, HTS code and US ZIP code. Pick a tool and get an answer in seconds.</p>
+              <a class="nav-mega-more" href="tools.html">View more<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </details>
+    </nav>
+    <div class="head-actions">
+      <a class="bfcm" href="https://www.17track.net/en">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
+        BFCM 2026 <span class="dot" aria-hidden="true"></span>
+      </a>
+      <a class="icon-btn lang" href="https://www.17track.net/en">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        English <span class="caret" aria-hidden="true"></span>
+      </a>
+      <a class="icon-btn login" href="https://www.17track.net/en">Log in <span class="caret" aria-hidden="true"></span></a>
+      <a class="pill-split" href="https://www.17track.net/en">
+        <span class="lbl">Sign up</span>
+        <span class="arrow" aria-hidden="true"><span class="caret"></span></span>
+      </a>
+      <a class="pill-split shopify" href="https://apps.shopify.com/17track">
+        <span class="lbl">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Shopify App
+        </span>
+        <span class="arrow" aria-hidden="true"><span class="caret"></span></span>
+      </a>
+      <details class="menu">
+        <summary aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+        </summary>
+        <div class="menu-panel">
+          <div class="menu-panel-inner">
+            <a href="https://www.17track.net/en/order-tracking">Order Tracking</a>
+            <a href="https://www.17track.net/en/returns">17RETURNS</a>
+            <a href="https://www.17track.net/en/api">API</a>
+            <a href="https://www.17track.net/en/carriers">Carriers</a>
+            <a href="https://www.17track.net/en/widget">Tracking Widget</a>
+            <a href="https://api.17track.net/en/doc" target="_blank" rel="noreferrer">API Document</a>
+            <a href="https://help.17track.net/hc/en-us" target="_blank" rel="noreferrer">Help center</a>
+            <a href="https://www.17track.net/en/app">17TRACK Mobile App</a>
+            <details class="menu-sub">
+              <summary>跨境小工具</summary>
+              <div class="menu-sub-links">
+                <a class="menu-sub-all" href="tools.html" aria-current="page">All cross-border tools</a>
+                <a href="index.html">HS Code Lookup</a>
+                <a href="hts.html">HTS Code Lookup</a>
+                <a href="https://www.17track.net/en/zipcode">ZIP Code</a>
+              </div>
+            </details>
+            <span class="sep" aria-hidden="true"></span>
+            <a href="https://www.17track.net/en">Language: English</a>
+            <a href="https://www.17track.net/en">Log in</a>
+            <a class="menu-cta" href="https://www.17track.net/en">Sign up</a>
+            <a class="menu-cta" href="https://apps.shopify.com/17track" style="background:#377e62">Shopify App</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============================================================ Hero -->
+  <section class="tl-hero" aria-labelledby="page-title">
+    <div class="shell tl-hero-inner">
+      <h1 id="page-title">Cross-border Tools</h1>
+      <p class="tl-lede">Search by product description or code. Each tool opens on its own page, with the same layout and dataset.</p>
+      <div class="tl-meta">
+        <span>Six-digit HS codes</span>
+        <span>U.S. ten-digit HTS lines</span>
+        <span>US ZIP codes</span>
+      </div>
+    </div>
+    <canvas class="zip-globe" id="zip-globe" aria-hidden="true"></canvas>
+  </section>
+
+  <section class="tl-section" id="tools" aria-label="Cross-border tools">
+    <div class="tl-grid">
+      <a class="tl-card" href="index.html">
+        <span class="tl-mark" aria-hidden="true">HS</span>
+        <span class="tl-copy">
+          <span class="tl-name">HS Code Lookup</span>
+          <span class="tl-desc">Describe a product or enter six digits, then see the classification and the destination tariff line.</span>
+        </span>
+      </a>
+
+      <a class="tl-card" href="hts.html">
+        <span class="tl-mark" aria-hidden="true">HTS</span>
+        <span class="tl-copy">
+          <span class="tl-name">HTS Code Lookup</span>
+          <span class="tl-desc">Search a product or HS code, then confirm the ten-digit U.S. HTS line with its General and Column 2 duty rate.</span>
+        </span>
+      </a>
+
+      <a class="tl-card" href="https://www.17track.net/en/zipcode">
+        <span class="tl-mark" aria-hidden="true">ZIP</span>
+        <span class="tl-copy">
+          <span class="tl-name">ZIP Code</span>
+          <span class="tl-desc">Look up a US ZIP code by city or county. Browse the state index and download the list as a CSV file.</span>
+        </span>
+      </a>
+    </div>
+
+  </section>
+
+  <!-- ============================================================ FAQ -->
+  <section class="hs-faq" id="faqs" aria-labelledby="faq-title">
+    <h2 id="faq-title">Cross-border lookup FAQs</h2>
+    <p class="hs-section-sub">The questions that come up most often when a code has to travel with a shipment.</p>
+    <div class="faq">
+      <details>
+        <summary>
+          <span>How many digits are HS codes?</span>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+        </summary>
+        <p class="ans">An international HS code has six digits: the first two identify the chapter, the first four the heading, and all six the subheading. Countries may add digits, so the complete code required for a customs declaration can be longer.</p>
+      </details>
+      <details>
+        <summary>
+          <span>Do I need an HS code to ship internationally?</span>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+        </summary>
+        <p class="ans">For most international shipments of goods, an HS-based classification is needed for customs processing. You may need to provide it when preparing a commercial invoice or submitting declaration data. The exact requirement varies by destination, shipment type and carrier.</p>
+      </details>
+      <details>
+        <summary>
+          <span>Is an HS code required on a packing list?</span>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+        </summary>
+        <p class="ans">Not universally. Whether the code has to appear on a packing list depends on the destination's documentation rules and on the requirements of the carrier, broker or buyer. Confirm for your own shipment instead of relying on a generic template.</p>
+      </details>
+      <details>
+        <summary>
+          <span>Is an HS code the same as an HTS code?</span>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+        </summary>
+        <p class="ans">Not exactly. The HS is the international six-digit system. In the United States, the HTSUS builds on it for import classification and adds digits, so a six-digit HS code may not be enough for a U.S. import declaration.</p>
+      </details>
+      <details>
+        <summary>
+          <span>Does an HS code tell me the import duty rate?</span>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+        </summary>
+        <p class="ans">It identifies the tariff classification, but it does not set the final duty on its own. The rate that applies also depends on the destination, the goods' origin, and any preferential treatment or additional trade measure in force.</p>
+      </details>
+      <details>
+        <summary>
+          <span>Does automating HS code classification reduce customs delays?</span>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+        </summary>
+        <p class="ans">Automation can cut classification errors and make the data more consistent, which may remove some avoidable delays. Suggested codes still need checking: thin product descriptions, missing documents and ordinary customs inspection can hold a shipment regardless of how the code was selected.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer_footer__FTcpD site-footer"><div class="site-footer-inner"><div class="site-footer-main"><section class="site-footer-brand"><a class="site-footer-logo" href="https://www.17track.net/en" aria-label="17TRACK"><img src="assets/footer/logo-footer.svg" alt="17TRACK" width="150" height="24" decoding="async"></a><div class="site-footer-who"><h3>Who We Are</h3><p>Track all your orders in one place. Sign up to get notifications at every step, and keep your orders organized and managed here.</p></div><div class="site-footer-badges" aria-label="17TRACK apps"><a href="https://apps.apple.com/cn/app/17track-国际物流轨迹查询/id6761287858" target="_blank" rel="noreferrer"><img src="assets/footer/badge-appstore.png" alt="Download on the App Store" width="154" height="44" decoding="async"></a><a href="https://play.google.com/store/apps/details?id=yqtrack.app" target="_blank" rel="noreferrer"><img src="assets/footer/badge-googleplay.png" alt="Get it on Google Play" width="154" height="44" decoding="async"></a></div><div class="site-footer-social" aria-label="Social links"><button type="button" class="site-footer-social-link footer_fa-wechat__nhaTI" data-social="fa-wechat" aria-label="微信" title="微信"><span class="fa-wechat footer_fa-wechat__nhaTI" aria-hidden="true"></span><span class="site-footer-popover footer_popover__Wgikp footer_wx-code__V24mr"></span></button><button type="button" class="site-footer-social-link footer_fa-weibo__cQPxR" data-social="fa-weibo" aria-label="新浪微博" title="新浪微博"><span class="fa-weibo footer_fa-weibo__cQPxR" aria-hidden="true"></span><span class="site-footer-popover footer_popover__Wgikp footer_wb-code__A7vvZ"></span></button><a class="site-footer-social-link footer_fa-facebook__Kke6w" data-social="fa-facebook" href="https://www.facebook.com/17track" target="_blank" rel="noreferrer" aria-label="Facebook"><span class="fa-facebook footer_fa-facebook__Kke6w" aria-hidden="true"></span></a><a class="site-footer-social-link footer_fa-twitter__qGdQo" data-social="fa-twitter" href="https://twitter.com/17track" target="_blank" rel="noreferrer" aria-label="Twitter"><span class="fa-twitter footer_fa-twitter__qGdQo" aria-hidden="true"></span></a><a class="site-footer-social-link" data-social="linkedin" href="https://www.linkedin.com/company/17track" target="_blank" rel="noreferrer" aria-label="LinkeIn"><img src="assets/footer/linke_in.svg" alt="LinkeIn" width="24" height="24" decoding="async"></a><a class="site-footer-social-link" data-social="youtube" href="https://www.youtube.com/@17TRACKOFFICIAL" target="_blank" rel="noreferrer" aria-label="Youtube"><img src="assets/footer/youtube.svg" alt="Youtube" width="24" height="24" decoding="async"></a></div></section><nav class="site-footer-nav" aria-label="Footer"><div class="site-footer-col"><h3>About</h3><a href="https://www.17track.net/en/about?" target="_self">About us</a><a href="https://www.17track.net/en/about/licensing?" target="_self">Terms</a><a href="https://www.17track.net/en/about/privacy?" target="_self">Privacy</a><a href="https://www.17track.net/en/about/copyright?" target="_self">Copyright</a><a href="https://www.17track.net/en/about/dpa?" target="_self">DPA</a></div><div class="site-footer-col"><h3>User Guide</h3><a href="https://www.17track.net//help.17track.net/hc/en-us/articles/228250808?" target="_self">Instruction manual</a><a href="https://www.17track.net//help.17track.net/hc/en-us/articles/228084227?" target="_self">Package status</a><a href="https://www.17track.net//help.17track.net/hc/en-us/articles/228084247?" target="_self">Tracking status</a><a href="https://www.17track.net//help.17track.net/hc/en-us/articles/228084367?" target="_self">Shipping tips</a><a href="https://www.17track.net/en/tracking" target="_blank" rel="noreferrer">Tracking page</a><a href="https://www.17track.net/en/brands" target="_blank" rel="noreferrer">Brands</a></div><div class="site-footer-col"><h3>Help</h3><a href="https://www.17track.net/en/about/contactus?" target="_self">Contact us</a><a href="https://www.17track.net//help.17track.net/hc/en-us?" target="_self">Help center</a><a href="https://www.17track.net//help.17track.net/hc/en-us/articles/228084447?" target="_self">Suggestion &amp; Feedback</a><a href="https://www.17track.net//www.17track.net/en/donate?" target="_self">Donate</a><a href="https://www.17track.net/en/links" target="_self">Partners</a><a href="https://www.17track.net/en/blog" target="_self">Blog</a></div></nav></div><div class="site-footer-bottom"><div class="site-footer-bottom-inner"><div class="site-footer-bottom-left"><details class="footer_langWrap__LmkDQ"><summary class="site-footer-lang">English<span aria-hidden="true">⌃</span></summary><div class="custom-scroll dropdown_lang_custom-dropdown-menu__R6a4a dropdown_lang_footer__qAowi"><div><div class="dropdown_lang_list-group-menu__CInRY"><a target="_blank" rel="noreferrer" href="https://help.17track.net/hc/en/articles/235533167" title="Help us translate">Help us translate</a></div><div class="dropdown_lang_divider__7mPee"></div><div class="dropdown_lang_list-group-menu__CInRY dropdown_lang_active__0ktWv"><a title="English" aria-current="true" href="https://www.17track.net/en"><div>English</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="简体中文" href="https://www.17track.net/zh-cn"><div>简体中文</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="繁體中文" href="https://www.17track.net/zh-hk"><div>繁體中文</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Русский" href="https://www.17track.net/ru"><div>Русский</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Español" href="https://www.17track.net/es"><div>Español</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Português" href="https://www.17track.net/pt"><div>Português</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Français" href="https://www.17track.net/fr"><div>Français</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Italiano" href="https://www.17track.net/it"><div>Italiano</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Deutsch" href="https://www.17track.net/de"><div>Deutsch</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Türkçe" href="https://www.17track.net/tr"><div>Türkçe</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Čeština" href="https://www.17track.net/cs"><div>Čeština</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="日本語" href="https://www.17track.net/ja"><div>日本語</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="한국어" href="https://www.17track.net/ko"><div>한국어</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Nederlands" href="https://www.17track.net/nl"><div>Nederlands</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Suomi" href="https://www.17track.net/fi"><div>Suomi</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Polski" href="https://www.17track.net/pl"><div>Polski</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Українська" href="https://www.17track.net/uk"><div>Українська</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Magyar" href="https://www.17track.net/hu"><div>Magyar</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Svenska" href="https://www.17track.net/sv"><div>Svenska</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Қазақша" href="https://www.17track.net/kk"><div>Қазақша</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Ελληνικά" href="https://www.17track.net/el"><div>Ελληνικά</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="ภาษาไทย" href="https://www.17track.net/th"><div>ภาษาไทย</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Български" href="https://www.17track.net/bg"><div>Български</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Slovenčina" href="https://www.17track.net/sk"><div>Slovenčina</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Lietuvių" href="https://www.17track.net/lt"><div>Lietuvių</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Română" href="https://www.17track.net/ro"><div>Română</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Norsk" href="https://www.17track.net/no"><div>Norsk</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Shqip" href="https://www.17track.net/sq"><div>Shqip</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Slovenščina" href="https://www.17track.net/sl"><div>Slovenščina</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Српски" href="https://www.17track.net/sr"><div>Српски</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Azərbaycan" href="https://www.17track.net/az"><div>Azərbaycan</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Dansk" href="https://www.17track.net/da"><div>Dansk</div></a></div><div class="dropdown_lang_list-group-menu__CInRY"><a title="Македонски" href="https://www.17track.net/mk"><div>Македонски</div></a></div></div></div></details><div class="site-footer-legal"><a href="https://www.17track.net/en/about/privacy">Privacy</a><a href="https://www.17track.net/en/about/copyright">Copyright</a><a href="https://www.17track.net/en/contact-us">Contact us</a></div></div><p class="site-footer-copy">© Copyright 2011-<!-- -->2026<!-- --> 17TRACK All Rights Reserved&nbsp;<a target="_blank" href="https://beian.miit.gov.cn" rel="nofollow noreferrer">粤ICP备11015089号</a></p></div></div></div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr-only" id="live-status" role="status" aria-live="polite"></div>
+
+<script src="assets/globe.js"></script>
+<script>
+(function () {
+  "use strict";
+  var resources = document.querySelector(".nav-drop");
+  var mega = document.getElementById("resources-mega");
+  if (!resources || !mega) return;
+  var items = Array.prototype.slice.call(mega.querySelectorAll(".nav-mega-item"));
+  var panels = Array.prototype.slice.call(mega.querySelectorAll("[data-preview-panel]"));
+  function showPreview(key) {
+    items.forEach(function (item) {
+      item.classList.toggle("is-active", item.getAttribute("data-preview") === key);
+    });
+    panels.forEach(function (panel) {
+      panel.classList.toggle("is-hidden", panel.getAttribute("data-preview-panel") !== key);
+    });
+  }
+  items.forEach(function (item) {
+    item.addEventListener("mouseenter", function () { showPreview(item.getAttribute("data-preview")); });
+    item.addEventListener("focus", function () { showPreview(item.getAttribute("data-preview")); });
+  });
+  var head = document.querySelector(".site-head");
+  var megaInner = mega.querySelector(".nav-mega-inner");
+  // Fit the panel list to whatever room is left under the sticky header.
+  // --head-h alone is not enough: at scroll 0 the notice bar still pushes the
+  // header down, and the panel would run past the bottom of the window.
+  function fitPanel() {
+    if (!megaInner) return;
+    if (!resources.open) {
+      megaInner.style.maxHeight = "";
+      return;
+    }
+    var top = mega.getBoundingClientRect().top;
+    megaInner.style.maxHeight = Math.max(180, Math.round(window.innerHeight - top - 12)) + "px";
+    megaInner.scrollTop = 0;
+  }
+  resources.addEventListener("toggle", fitPanel);
+  window.addEventListener("resize", fitPanel);
+  document.addEventListener("pointerdown", function (event) {
+    if (!resources.open || (head && head.contains(event.target))) return;
+    resources.open = false;
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") resources.open = false;
+  });
+  // The mega panel paints a viewport-high white curtain under the sticky
+  // header, so anything below it looks blank once the page scrolls. Close the
+  // panel as soon as the page starts scrolling, but leave scrolls that happen
+  // inside the panel alone so its own list still works on short windows.
+  var lastY = window.scrollY;
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY;
+    if (resources.open && Math.abs(y - lastY) > 2) resources.open = false;
+    lastY = y;
+  }, { passive: true });
+  window.addEventListener("wheel", function (event) {
+    if (!resources.open) return;
+    if (!mega.contains(event.target)) {
+      resources.open = false;
+      return;
+    }
+    // On short windows the list fills the whole window, so wheeling past its
+    // end is the normal way back to the page: keep going and it closes.
+    var atTop = megaInner.scrollTop <= 0;
+    var atEnd = megaInner.scrollTop + megaInner.clientHeight >= megaInner.scrollHeight - 1;
+    if ((event.deltaY < 0 && atTop) || (event.deltaY > 0 && atEnd)) resources.open = false;
+  }, { passive: true });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  // The phone menu holds fourteen links. On a short screen it used to run past
+  // the bottom of the window with nothing to scroll, so the last buttons could
+  // never be tapped. Measure the real space under the header and cap the list.
+  var menu = document.querySelector(".head-actions details.menu");
+  if (!menu) return;
+  var panel = menu.querySelector(".menu-panel");
+  var inner = menu.querySelector(".menu-panel-inner");
+
+  function fitMenu() {
+    if (!panel || !inner) return;
+    if (!menu.open) {
+      inner.style.maxHeight = "";
+      return;
+    }
+    var top = panel.getBoundingClientRect().top;
+    // The panel adds 8px padding on each side plus 1px borders, so the list
+    // gets what is left after those and a small gap from the window edge.
+    var chrome = 18 + 12;
+    var avail = Math.max(180, Math.round(window.innerHeight - top - chrome));
+    inner.style.maxHeight = avail + "px";
+    inner.scrollTop = 0;
+  }
+
+  menu.addEventListener("toggle", fitMenu);
+  window.addEventListener("resize", fitMenu);
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") menu.open = false;
+  });
+  document.addEventListener("pointerdown", function (event) {
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
+  });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  // One FAQ panel open at a time, animated the same way as the lookup pages.
+  document.querySelectorAll(".faq details").forEach(function (item) {
+    var summary = item.querySelector("summary");
+    var animation;
+    var finishTimer;
+    var expanded = item.open;
+    summary.setAttribute("aria-expanded", String(expanded));
+    function toggle(open) {
+      expanded = open;
+      summary.setAttribute("aria-expanded", String(open));
+      var start = item.getBoundingClientRect().height;
+      window.clearTimeout(finishTimer);
+      if (animation) { animation.cancel(); animation = null; }
+      item.style.height = "";
+      item.open = true;
+      var end = open ? item.getBoundingClientRect().height : summary.getBoundingClientRect().height + parseFloat(getComputedStyle(item).borderBottomWidth);
+      if (!item.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        item.open = open;
+        return;
+      }
+      item.style.overflow = "hidden";
+      animation = item.animate([{height:start + "px"}, {height:end + "px"}], {duration:240, easing:"cubic-bezier(.25,.8,.25,1)"});
+      function finish() {
+        window.clearTimeout(finishTimer);
+        item.open = expanded;
+        item.style.overflow = "";
+        if (animation) animation.cancel();
+        animation = null;
+      }
+      animation.onfinish = finish;
+      finishTimer = window.setTimeout(finish, 260);
+    }
+    summary.addEventListener("click", function (event) {
+      event.preventDefault();
+      if (!expanded) {
+        document.querySelectorAll(".faq details[open] summary").forEach(function (other) {
+          if (other !== summary && other.getAttribute("aria-expanded") === "true") other.click();
+        });
+      }
+      toggle(!expanded);
+    });
+  });
+})();
+</script>
+</body>
+</html>

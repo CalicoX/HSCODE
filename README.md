@@ -23,9 +23,12 @@ recommended so the fonts and SVG assets load with correct MIME types.
 ## Layout
 
 ```
-index.html            Page markup: notice bar, header, hero, results, chapters, FAQ, footer
+index.html            HS lookup: notice bar, header, hero, results, chapters, FAQ, footer
+hts.html              HTS lookup: the same page for ten-digit U.S. import lines
+tools.html            Cross-border Tools directory: every lookup in one list
 assets/site.css       17TRACK design system: tokens, header, nav, footer, buttons
 assets/hs.css         Page layer: lookup card, candidate cards, tables, chapter wizard, ad slot
+assets/tools.css      Directory page layer: hero band, tool card grid
 assets/app.js         Search, refine chips, destination tabs, chapter drill-down, clipboard
 assets/hs-data.js     Demo dataset: chapters, headings, subheadings, US tariff rows
 assets/globe.js       Animated dot-sphere in the hero
@@ -47,6 +50,11 @@ assets/nav/           Nav preview artwork
 - **Chapter drill-down** opens a panel that walks chapter → four-digit heading →
   six-digit subheading, ending in a copyable answer card.
 - **FAQ** is a native `<details>` accordion; one panel is open at a time.
+- **Cross-border Tools** (`tools.html`) opens on the same dark hero as the
+  lookup pages, with the animated dot globe beside the copy. Below it, every
+  lookup sits in a card grid that reflows from three columns to one; adding a
+  tool is a matter of dropping another `<a class="tl-card">` into the grid.
+  The `Resources` menu in the header links to it.
 
 ## Responsive behavior
 

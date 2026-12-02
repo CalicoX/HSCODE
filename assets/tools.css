@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Cross-border Tools — the directory page for the lookup tools.
+   Built on the same tokens as the HS and ZIP Code pages, so the header,
+   footer and buttons match without redefining anything.
+   ========================================================================== */
+
+/* ===== Hero =====
+   Same band as the lookup pages: dark navy gradient, white heading, the dot
+   globe canvas bleeding off the right edge. Only the copy is different, so the
+   two page types read as one product. The lookup pages get their height from
+   the search card, so this page needs a floor of its own: without one the band
+   collapsed to about 300px and read as a banner rather than a hero. */
+.tl-hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(#000435,#000766);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.tl-hero-inner{
+  position:relative;z-index:2;box-sizing:border-box;
+  width:min(100%,1440px);margin:0 auto;
+  min-height:460px;
+  display:flex;flex-direction:column;justify-content:center;
+  padding-top:72px;padding-bottom:72px;
+}
+.tl-hero .zip-globe{top:-16%;right:max(-40px,calc((100% - 1680px)/2))}
+.tl-hero h1{
+  max-width:900px;margin:0 0 18px;color:#fff;
+  font-size:62px;font-weight:700;line-height:1.05;letter-spacing:-.03em;
+}
+.tl-lede{max-width:600px;margin:0;color:#c6d5f2;font-size:18px;line-height:28px}
+.tl-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tl-meta span{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 11px;border-radius:999px;
+  background:rgba(255,255,255,.1);color:#dce6fa;
+  font-size:12.5px;line-height:1.5;
+}
+
+/* ===== Section =====
+   No heading of its own: the hero carries it, so the band is just the card
+   grid and the padding that separates it from the hero above. */
+.tl-section{
+  box-sizing:border-box;width:min(100%,1440px);margin:0 auto;
+  padding:40px 24px 8px;
+  scroll-margin-top:calc(var(--head-h) + 16px);
+}
+
+/* ===== Card grid =====
+   auto-fill keeps the row full at any width and leaves room for more tools:
+   the next card drops into the grid without any layout change. 360px keeps
+   the description at a comfortable measure — four columns at 1440 was too
+   tight to read. */
+.tl-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));
+  gap:16px;
+}
+.tl-card{
+  display:grid;grid-template-columns:52px minmax(0,1fr);
+  align-items:start;gap:16px;
+  padding:22px 22px 20px;
+  border:1px solid var(--line);border-radius:14px;background:#fff;
+  color:inherit;text-decoration:none;
+  transition:border-color .16s ease;
+}
+.tl-card:hover,.tl-card:focus-visible{border-color:var(--brand-line)}
+.tl-mark{
+  display:grid;place-items:center;
+  width:52px;height:52px;border-radius:10px;
+  background:var(--brand-wash);color:var(--brand);
+  font-size:13px;font-weight:700;letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;
+}
+.tl-copy{min-width:0}
+.tl-name{
+  display:block;color:var(--ink);
+  font-size:17px;font-weight:600;line-height:1.4;
+}
+.tl-desc{
+  display:block;margin-top:6px;
+  font-size:13.5px;line-height:1.65;color:var(--body);
+}
+.tl-card:hover .tl-name{color:var(--brand)}
+
+/* ===== Responsive =====
+   The hero scales on the same breakpoints as the lookup pages so the two page
+   types keep identical type sizes. */
+@media (max-width:1279px){
+  .tl-hero h1{font-size:52px}
+}
+@media (max-width:1199px){
+  .tl-hero-inner{min-height:400px;padding-top:44px;padding-bottom:44px}
+  .tl-hero h1{font-size:46px;max-width:none}
+}
+@media (max-width:1023px){
+  .tl-hero-inner{min-height:360px}
+  .tl-hero .zip-globe{top:-26%;right:-22vw;width:106vw;height:180%;opacity:.5}
+  .tl-hero h1{font-size:40px}
+  .tl-lede{font-size:16.5px;line-height:26px}
+}
+@media (max-width:899px){
+  .tl-hero-inner{min-height:320px}
+  .tl-hero h1{font-size:34px}
+}
+@media (max-width:767px){
+  .tl-section{padding-left:20px;padding-right:20px}
+  .tl-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .tl-card{grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px}
+  .tl-mark{width:44px;height:44px;border-radius:9px;font-size:12px}
+}
+@media (max-width:559px){
+  .tl-hero-inner{min-height:0;padding-top:36px;padding-bottom:36px}
+  .tl-hero h1{font-size:28px;line-height:1.12}
+}
