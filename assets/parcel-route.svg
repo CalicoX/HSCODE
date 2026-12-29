@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 168" fill="none">
+  <defs>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop stop-color="white"/>
+      <stop offset=".56" stop-color="white" stop-opacity=".94"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="streets"><rect width="448" height="168" fill="url(#fade)"/></mask>
+    <linearGradient id="lid" x1="170" y1="63" x2="275" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#96BEFF"/><stop offset="1" stop-color="#508CF1"/>
+    </linearGradient>
+    <linearGradient id="front" x1="165" y1="55" x2="221" y2="144" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4288F5"/><stop offset=".6" stop-color="#175ACD"/><stop offset="1" stop-color="#0B44A7"/>
+    </linearGradient>
+    <linearGradient id="side" x1="225" y1="84" x2="281" y2="121" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#003A9B"/><stop offset="1" stop-color="#062469"/>
+    </linearGradient>
+    <linearGradient id="tape" x1="181" y1="37" x2="254" y2="75" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE8B2"/><stop offset="1" stop-color="#FFB552"/>
+    </linearGradient>
+    <linearGradient id="pin" x2="0" y2="1">
+      <stop stop-color="#FFA733"/><stop offset="1" stop-color="#FF6800"/>
+    </linearGradient>
+    <filter id="shadow" x="-60%" y="-150%" width="220%" height="400%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="lift" x="-60%" y="-50%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#B5540B" flood-opacity=".2"/>
+    </filter>
+  </defs>
+
+  <!-- A pale street grid fades into the white copy area below the route. -->
+  <g mask="url(#streets)">
+    <path fill="#EFF5FF" d="M0 0h448v168H0z"/>
+    <path fill="#E1EDFF" d="M-10 25 75-8h60L19 40l-29 11zM15 116l46-19 28 30-46 19zM297-5h92l12 14-72 28zM367 138l90-40v48h-90z"/>
+    <g stroke="white" stroke-width="3" stroke-linejoin="round">
+      <path d="M-6 60 148-4M-5 89 215-3M-10 129 260 14M30 170 456-9M111 178 460 31M233 172 454 80M326 176 459 121"/>
+      <path d="M-12 86 71 177M-7 40l127 139M16-5l156 173M79-9l163 182M150-8 311 171M211-10l170 188M288-4l159 176M347-9l115 124M403-7l56 61"/>
+    </g>
+    <path d="M-10 29c93 2 111 68 159 71 44 3 59-40 101-41 76-2 106 92 210 66" stroke="#D9E8FF" stroke-width="20"/>
+    <path d="M-15 127 457-68M-11 186 460-11M42-14l183 202M316-10l149 165" stroke="white" stroke-width="7"/>
+  </g>
+
+  <!-- Transit path and two stops -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M68 101C82 57 145 38 203 81S323 136 364 81" stroke="#FFF" stroke-width="5"/>
+    <path d="M68 101C82 57 145 38 203 81S323 136 364 81" stroke="#6496EE" stroke-width="2.4" stroke-dasharray="4 7"/>
+    <circle cx="68" cy="101" r="15" fill="#6195EE" fill-opacity=".15"/>
+    <circle cx="68" cy="101" r="7" fill="#2368DA" stroke="white" stroke-width="3"/>
+    <circle cx="123" cy="57.7" r="4.5" fill="white" stroke="#578CE8" stroke-width="2"/>
+    <ellipse cx="364" cy="82" rx="17" ry="6" fill="#FF961B" fill-opacity=".16"/>
+    <ellipse cx="364" cy="82" rx="8" ry="3" fill="#FF971D" fill-opacity=".38"/>
+    <g class="lucide lucide-map-pin" transform="translate(340 35) scale(2)" filter="url(#lift)">
+      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" fill="url(#pin)" stroke="white" stroke-width="1.2"/>
+      <circle cx="12" cy="10" r="3" fill="white"/>
+    </g>
+  </g>
+
+  <!-- The three faces share the same seams and a single wrap of packing tape. -->
+  <g transform="translate(3)">
+    <ellipse cx="223" cy="135" rx="70" ry="12" fill="#1647A1" opacity=".19" filter="url(#shadow)"/>
+    <path d="m161 117 60-29 60 29-60 31z" fill="#194591" opacity=".2" filter="url(#shadow)"/>
+    <path d="M160 58q0-3 3-4l55-27q3-1.5 6 0l55 27q3 1 3 4v57q0 3-3 5l-55 28q-3 1.5-6 0l-55-28q-3-1.5-3-5Z" fill="url(#side)"/>
+    <path d="M160 57l61 29v62.8q-1.5 0-3-.8l-55-28q-3-1.5-3-5Z" fill="url(#front)"/>
+    <path d="M160.4 56.1q.6-1.4 2.6-2.1l55-27q3-1.5 6 0l55 27q2 .8 2.6 2.1l-60.6 31Z" fill="url(#lid)"/>
+    <path d="m161 56 60 31 60-31" stroke="#BDD9FF" stroke-opacity=".6" stroke-width="1.2"/>
+    <path d="m221 87v60" stroke="#92BFFF" stroke-opacity=".4"/>
+    <path d="m183 44 15-7 61 30.6-15 7.7z" fill="url(#tape)"/>
+    <path d="m244 75.3 15-7.7V91l-4-.1-3.6 4.3-3.4-.8-4 4.6Z" fill="#FF9017"/>
+    <path d="M190 41l61 30" stroke="#FFF" stroke-opacity=".52"/>
+    <g transform="matrix(1 .51 0 1 171 77)">
+      <rect width="32" height="23" rx="2" fill="#F7FBFF"/>
+      <path d="M4 5h11M4 9h21" stroke="#A6BCEA" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M4 13v6m3-6v6m2-6v6m4-6v6m3-6v6m2-6v6m4-6v6m2-6v6m4-6v6" stroke="#264987" stroke-width="1.4"/>
+    </g>
+    <path d="m251 120 20-10m-13 11 13-6.5" stroke="#9DBCF7" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

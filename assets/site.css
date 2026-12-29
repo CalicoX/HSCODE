@@ -717,6 +717,10 @@ tr:target th,tr:target td{background:#e9f0ff}
   .groups{grid-template-columns:minmax(0,1fr)}
   .city-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+/* Leave room for all header actions as soon as the full navigation appears. */
+@media (min-width:1280px) and (max-width:1319px){
+  .nav-link,.nav-drop > summary{padding-inline:9px}
+}
 @media (max-width:1279px){
   .bfcm,.shopify,.lang{display:none}
 }
@@ -724,6 +728,10 @@ tr:target th,tr:target td{background:#e9f0ff}
   .nav,.login{display:none}
   .menu{display:block}
   .head-inner{gap:12px}
+}
+@media (max-width:359px){
+  .head-inner{gap:8px}
+  .head-actions .pill-split .lbl{padding-inline:12px 8px}
 }
 @media (max-width:1023px){
   .hero-layout{grid-template-columns:minmax(0,1fr);gap:32px;min-height:0}

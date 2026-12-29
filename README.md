@@ -1,78 +1,40 @@
-# HS Code Lookup
+# 17TRACK code lookup
 
-A static prototype of an HS Code (Harmonized System) lookup page, built on the
-17TRACK design system. Search by product description or six-digit code and read
-the classification, the drill-down path, and the destination tariff lines.
+The project serves [HS](http://127.0.0.1:4180/), [U.S. HTS](http://127.0.0.1:4180/hts.html), [Schedule B](http://127.0.0.1:4180/schedule-b.html) and the [tools directory](http://127.0.0.1:4180/tools.html). The classification data is a local 2026 snapshot. Check the relevant official schedule before using a result.
 
-This is a front-end demo. The tariff rows are illustrative, not valid for a
-customs filing.
+## Run locally
 
-## Run it
+Use a recent Node.js release with npm.
 
-Any static file server works. From the project root:
-
-```bash
-python3 -m http.server 4180
+```sh
+npm ci
+npm run dev
 ```
 
-Then open <http://localhost:4180/>.
+The server listens on 127.0.0.1 port 4180. Set PORT to change it. Refresh the browser after editing. The development server watches the React bundle. Restart after regenerating reference data.
 
-Opening `index.html` directly from the file system also works, but a server is
-recommended so the fonts and SVG assets load with correct MIME types.
-
-## Layout
-
-```
-index.html            HS lookup: notice bar, header, hero, results, chapters, FAQ, footer
-hts.html              HTS lookup: the same page for ten-digit U.S. import lines
-tools.html            Cross-border Tools directory: every lookup in one list
-assets/site.css       17TRACK design system: tokens, header, nav, footer, buttons
-assets/hs.css         Page layer: lookup card, candidate cards, tables, chapter wizard, ad slot
-assets/tools.css      Directory page layer: hero band, tool card grid
-assets/app.js         Search, refine chips, destination tabs, chapter drill-down, clipboard
-assets/hs-data.js     Demo dataset: chapters, headings, subheadings, US tariff rows
-assets/globe.js       Animated dot-sphere in the hero
-assets/ads/           Responsive ad banner (320×50 → 970×90)
-assets/fonts/         Inter (latin subset)
-assets/footer/        Footer logo, app badges, social icons
-assets/nav/           Nav preview artwork
+```sh
+npm run build
+npx playwright install chromium
+npm test
 ```
 
-## What it does
+The build produces the ignored file `assets/ui.js`. Use `npm start` to build and serve the minified version. The batch-copy API requires the Node server. A static host alone cannot validate batch copies. Tests use port 4180 and start a development server when needed.
 
-- **Search** by description ("cotton T-shirt") or code ("610910"), then refine
-  the candidate list with the filter chips.
-- **Movement and destination chips** sit above the search field: Import or
-  Export, and United States as the destination. The choice carries through to
-  the result table.
-- **Heading dropdowns** in the results list open a six-digit subheading menu,
-  the same way the chapter panel does.
-- **Chapter drill-down** opens a panel that walks chapter → four-digit heading →
-  six-digit subheading, ending in a copyable answer card.
-- **FAQ** is a native `<details>` accordion; one panel is open at a time.
-- **Cross-border Tools** (`tools.html`) opens on the same dark hero as the
-  lookup pages, with the animated dot globe beside the copy. Below it, every
-  lookup sits in a card grid that reflows from three columns to one; adding a
-  tool is a matter of dropping another `<a class="tl-card">` into the grid.
-  The `Resources` menu in the header links to it.
+## Search and files
 
-## Responsive behavior
+- Enter one English product description or code per line. Enter adds a line. Ctrl+Enter or Command+Enter submits up to 50 nonempty lines. Duplicates and input order are retained.
+- Drop a single TXT, CSV or XLSX file up to 1 MiB, or open Upload. A file appends to the draft. Use one column or label the input column Product, Description or Code. XLSX uses the first worksheet. Store codes as text to keep leading zeros. The file stays in the browser.
+- Broad product terms such as “computer” and “wool” require a choice. Select a six-digit code in the table or confirm a candidate in the single-item details.
+- A refinement keeps a compatible selection. If it excludes the current code, confirm a replacement before copying. The CSV leaves unresolved code fields empty. Editing or clearing the input dismisses the previous results.
+- The HS match count tracks six-digit codes on all three pages. HTS and Schedule B show a separate count of ten-digit codes that are ready, awaiting selection or absent from this edition. Copy codes includes only resolved target codes in input order. Download CSV includes every row, with separate HS and national status columns on the U.S. pages. Import the code columns as text in spreadsheet software.
+- The progress bar shows how many inputs have been checked. Classify another file replaces the current list only after the new file passes validation.
+- On the second batch copy, enter the characters from the verification image. Individual row copies remain independent. A successful challenge allows that copy and restarts the counter.
 
-Content is capped at 1440px with 24px side padding. The ad banner reflows by
-container query: 320×50, 468×60, 728×90, then 970×90 on wide screens. The nav
-collapses to a menu button below 1024px.
+## Implementation
 
-The hero is a two-column grid: copy and lookup card on the left, a 300×600
-rail ad on the right. Below 1024px the rail ad is hidden and the banner slot
-keeps the full width. Below 768px the banner moves above the page title, so it
-sits directly under the header, and the lookup card switches to the ZIP Code
-page's phone layout: a compact field with the Find code button stacked full
-width underneath instead of sitting inside the field.
-
-## Data
-
-Chapter 01 carries the full six-digit dataset. Other chapters hold a small
-sample so the drill-down works end to end. Chapter 99 is reserved for
-country-specific provisions.
-
-Rates change. Confirm against the published schedule before filing anything.
+- [Catalog](src/catalog.jsx) renders the editor immediately. A failed reference request offers a retry without discarding the draft. [Lookup](src/lookup.jsx) coordinates the editor, file handling, progress and chapter browser. Direction changes transfer the draft in session storage when available.
+- [Matcher](assets/app.js) and [row resolution](src/lib/queries.js) combine catalog titles, local annotations and selected codes. See [data and limitations](docs/data.md).
+- [Resources](src/guide.jsx) shares the guide, business solutions, partner links, articles and [tool list](src/tools.js) across all lookups. [Local shadcn/ui components](src/components/ui/) use the existing design system, Radix and Lucide.
+- [Server](server.mjs) and [verification](scripts/verification.mjs) use a 30-minute HttpOnly session cookie, a two-minute challenge, an attempt limit and single-process memory. The endpoint receives the action and challenge fields only. For a multi-instance deployment, move the state and limits into a shared service. The browser receives public data, so this check only controls the batch-copy action.
+- [Phase-one checklist](docs/phase-1-review.md) lists the PDF requirements, local checks and deployment assumptions.

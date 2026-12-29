@@ -1,8 +1,4 @@
-/* 17TRACK HS Code Lookup — demo dataset (mock, not an official tariff source) */
-/* ---------------------------------------------------------
-     Demo dataset. Mock content only, not an official tariff source.
-     --------------------------------------------------------- */
-
+// Curated product synonyms and explanatory notes. Codes come from assets/data.
   var HS_ENTRIES = [
     {
       code: '010121',
@@ -278,7 +274,7 @@
         mixup: 'A woven cotton top sits in chapter 62 under heading 6205 or 6206. A cotton and polyester blend may leave 610910 when the synthetic fibre predominates by weight.',
         note: 'Printing or embroidery on the garment usually does not move it out of this subheading.'
       },
-      terms: ['t shirt', 'tshirt', 'tee', 'cotton t shirt', 'singlet', 'vest top', 'tank top', 'cotton tee']
+      terms: ['cotton tee', 'cotton singlet', 'cotton tank top']
     },
     {
       code: '620520',
@@ -299,7 +295,7 @@
         mixup: 'A T-shirt shape in knitted cotton belongs to 610910. A shirt cut for women or girls belongs to 6206, not here.',
         note: 'Sleeve length does not change the subheading, but the wearer does.'
       },
-      terms: ['shirt', 't shirt', 'cotton t shirt', 'button up', 'button down', 'dress shirt', 'mens shirt', 'woven shirt', 'linen shirt']
+      terms: []
     },
     {
       code: '620630',
@@ -320,7 +316,7 @@
         mixup: 'A knitted cotton top for women is classified by construction first, in 610910 or 611020.',
         note: 'Whether the garment is called a blouse or a shirt does not change the heading.'
       },
-      terms: ['blouse', 'womens shirt', 'ladies top', 'woven blouse', 'shirt blouse', 'women shirt']
+      terms: []
     },
     {
       code: '611020',
@@ -425,7 +421,7 @@
         mixup: 'Textile-upper sneakers belong to 6404, and rubber or plastic uppers belong to 6402.',
         note: 'Brand and retail price do not affect the subheading.'
       },
-      terms: ['leather shoes', 'leather boots', 'sneakers', 'trainers', 'shoes', 'boots', 'leather footwear']
+      terms: ['leather shoes', 'leather footwear']
     },
     {
       code: '420292',
@@ -534,181 +530,6 @@
     }
   ];
 
-  /* Chapter 01 — real HTSUS 2026 Rev.23 / EU CN 2022 sample */
-  var CH1_US = [{"hts8":"01012100","description":"Purebred breeding animals","unit":"","general":"Free","special":"","col2":"Free","suffixes":[{"stat":"10","description":"Males","unit":"No","context":"Horses:"},{"stat":"20","description":"Females","unit":"No","context":""}]},{"hts8":"01012900","description":"Other","unit":"","general":"Free","special":"","col2":"20%","suffixes":[{"stat":"10","description":"Imported for immediate slaughter","unit":"No","context":""},{"stat":"90","description":"Other","unit":"No","context":""}]},{"hts8":"01013000","description":"Asses","unit":"No","general":"6.8%","special":"Free(A+,AU,BH, CL,CO,D,E,IL, JO,KR,MA,OM, P,PA,PE,S,SG)","col2":"15%","suffixes":[{"stat":"00","description":"Asses","unit":"No","context":""}]},{"hts8":"01019030","description":"Imported for immediate slaughter","unit":"No","general":"Free","special":"","col2":"Free","suffixes":[{"stat":"00","description":"Imported for immediate slaughter","unit":"No","context":""}]},{"hts8":"01019040","description":"Other","unit":"No","general":"4.5%","special":"Free(A+,AU,BH, CL,CO,D,E,IL, JO,KR,MA,OM, P,PA,PE,S,SG)","col2":"20%","suffixes":[{"stat":"00","description":"Other","unit":"No","context":""}]},{"hts8":"01022100","description":"Purebred breeding animals","unit":"","general":"Free","special":"RRaatteess ooff DDuuttyy","col2":"Free","suffixes":[{"stat":"10","description":"Male","unit":"No","context":"Cattle: / Dairy:"},{"stat":"20","description":"Female","unit":"No","context":""},{"stat":"30","description":"Male","unit":"No","context":"Other:"},{"stat":"50","description":"Female","unit":"No","context":""}]},{"hts8":"01022920","description":"Cows imported specially for dairy purposes","unit":"","general":"Free","special":"","col2":"6.6¢/kg","suffixes":[{"stat":"11","description":"Weighing less than 90 kg each","unit":"No","context":""},{"stat":"12","description":"Weighing 90 kg or more each","unit":"","context":""}]},{"hts8":"01022940","description":"Other","unit":"","general":"1¢/kg","special":"Free(A+,AU,BH, CL,CO,D,E,IL, JO,KR,MA,OM, P,PA,PE,S,SG) RRaatteess ooff DDuuttyy","col2":"5.5¢/kg","suffixes":[{"stat":"24","description":"Male","unit":"No","context":"Weighing less than 90 kg each:"},{"stat":"28","description":"Female","unit":"No","context":""},{"stat":"34","description":"Male","unit":"No","context":"Weighing 90 kg or more but less than 200 kg / each:"},{"stat":"38","description":"Female","unit":"","context":""},{"stat":"54","description":"Male","unit":"","context":"Weighing 200 kg or more but less than 320 kg / each:"},{"stat":"58","description":"Female","unit":"No","context":""},{"stat":"62","description":"Steers","unit":"No","context":"Weighing 320 kg or more each: / For immediate slaughter:"},{"stat":"64","description":"Bulls","unit":"No","context":""},{"stat":"66","description":"Cows","unit":"No","context":""},{"stat":"68","description":"Heifers","unit":"No","context":""},{"stat":"72","description":"Male","unit":"No","context":"For breeding:"},{"stat":"74","description":"Female","unit":"No","context":""},{"stat":"82","description":"Male","unit":"No","context":"Other:"},{"stat":"84","description":"Female","unit":"No","context":""}]},{"hts8":"01023100","description":"Purebred breeding animals","unit":"","general":"Free","special":"","col2":"Free","suffixes":[{"stat":"10","description":"Male","unit":"No","context":"Buffalo:"},{"stat":"20","description":"Female","unit":"No","context":""}]},{"hts8":"01023900","description":"Other","unit":"","general":"1¢/kg","special":"Free(A+,AU,BH, CL,CO,D,E,IL, JO,KR,MA,OM, P,PA,PE,S,SG)","col2":"5.5¢/kg","suffixes":[{"stat":"10","description":"Bison","unit":"","context":""},{"stat":"24","description":"Male","unit":"","context":"Other: / Weighing less than 90 kg each:"},{"stat":"28","description":"Female","unit":"No","context":""},{"stat":"34","description":"Male","unit":"No","context":"Weighing 90 kg or more but less than 200 kg / each:"},{"stat":"38","description":"Female","unit":"No","context":""},{"stat":"54","description":"Male","unit":"No","context":"Weighing 200 kg or more but less than 320 kg / each:"},{"stat":"58","description":"Female","unit":"No","context":""},{"stat":"61","description":"For immediate slaughter","unit":"No","context":"Weighing 320 kg or more each:"},{"stat":"72","description":"Male","unit":"No","context":"For breeding:"},{"stat":"74","description":"Female","unit":"","context":""},{"stat":"82","description":"Male","unit":"No","context":"Other:"},{"stat":"84","description":"Female","unit":"No","context":""}]},{"hts8":"01029000","description":"Other","unit":"","general":"1¢/kg","special":"Free(A+,AU,BH, CL,CO,D,E,IL, JO,KR,MA,OM, P,PA,PE,S,SG) RRaatteess ooff DDuuttyy","col2":"5.5¢/kg","suffixes":[{"stat":"00","description":"Other","unit":"","context":""}]},{"hts8":"01031000","description":"Purebred breeding animals","unit":"No","general":"Free","special":"","col2":"Free","suffixes":[{"stat":"00","description":"Purebred breeding animals","unit":"No","context":""}]},{"hts8":"01039100","description":"Weighing less than 50 kg each","unit":"","general":"Free","special":"","col2":"4.4¢/kg","suffixes":[{"stat":"10","description":"Weighing less than 7 kg each","unit":"No","context":"Other:"},{"stat":"20","description":"Weighing 7 kg or more but less than 23 kg each","unit":"No","context":""},{"stat":"30","description":"Weighing 23 kg or more but less than 50 kg","unit":"","context":""}]},{"hts8":"01039200","description":"Weighing 50 kg or more each","unit":"","general":"Free","special":"","col2":"4.4¢/kg","suffixes":[{"stat":"10","description":"Imported for immediate slaughter","unit":"","context":"each"},{"stat":"20","description":"Breeding animals other than purebred breeding","unit":"","context":""},{"stat":"91","description":"Other","unit":"No","context":"animals"}]},{"hts8":"01041000","description":"Sheep","unit":"No","general":"Free","special":"","col2":"$3/head","suffixes":[{"stat":"00","description":"Sheep","unit":"No","context":""}]},{"hts8":"01042000","description":"Goats","unit":"No","general":"68¢/head","special":"Free(A+,AU,BH, CL,CO,D,E,IL, JO,KR,MA,OM, P,PA,PE,S,SG) RRaatteess ooff DDuuttyy","col2":"$3/head","suffixes":[{"stat":"00","description":"Goats","unit":"No","context":""}]},{"hts8":"01051100","description":"Chickens","unit":"","general":"0.9¢each","special":"Free(A+,AU,BH, CL,CO,D,E,IL, JO,KR,MA,OM, P,PA,PE,S,SG)","col2":"4¢each","suffixes":[{"stat":"10","description":"Layer-type (egg-type)","unit":"No","context":"urkeys and guineas: / Weighing not more than 185 g: / Breeding stock, whether or not purebred:"},{"stat":"20","description":"Broiler-type (meat-type)","unit":"No","context":""},{"stat":"40","description":"Other","unit":"","context":""}]},{"hts8":"01051200","description":"Turkeys","unit":"No","general":"0.9¢each","special":"Free(A+,AU,BH, CL,CO,D,E,IL, JO,KR,MA,OM, P,PA,PE,S,SG)","col2":"4¢each","suffixes":[{"stat":"00","description":"Turkeys","unit":"No","context":""}]},{"hts8":"01051300","description":"Ducks","unit":"No","general":"0.9¢each","special":"Free(A+,AU,BH, CL,CO,D,E,IL, JO,KR,MA,OM, P,PA,PE,S,SG)","col2":"4¢each","suffixes":[{"stat":"00","description":"Ducks","unit":"No","context":""}]},{"hts8":"01051400","description":"Geese","unit":"No","general":"0.9¢each","special":"Free(A+,AU,BH, CL,CO,D,E,IL, JO,KR,MA,OM, P,PA,PE,S,SG)","col2":"4¢each","suffixes":[{"stat":"00","description":"Geese","unit":"No","context":""}]},{"hts8":"01051500","description":"Guinea fowls","unit":"No","general":"0.9¢each","special":"Free(A+,AU,BH, CL,CO,D,E,IL, JO,KR,MA,OM, P,PA,PE,S,SG)","col2":"4¢each","suffixes":[{"stat":"00","description":"Guinea fowls","unit":"No","context":""}]},{"hts8":"01059400","description":"Chickens","unit":"No","general":"2¢/kg","special":"Free(A+,AU,BH, CL,CO,D,E,IL, JO,KR,MA,OM, P,PA,PE,S,SG)","col2":"17.6¢/kg","suffixes":[{"stat":"00","description":"Chickens","unit":"No","context":""}]},{"hts8":"01059900","description":"Other","unit":"No","general":"2¢/kg","special":"Free(A+,AU,BH, CL,CO,D,E,IL, JO,KR,MA,OM, P,PA,PE,S,SG) RRaatteess ooff DDuuttyy","col2":"17.6¢/kg","suffixes":[{"stat":"00","description":"Other","unit":"No","context":""}]},{"hts8":"01061100","description":"Primates","unit":"No","general":"Free","special":"","col2":"15%","suffixes":[{"stat":"00","description":"Primates","unit":"No","context":""}]},{"hts8":"01061201","description":"Whales,dolphinsandporpoises(mammalsoftheorder Cetacea); manatees and dugongs (mammals of the orderSirenia);seals,sealionsandwalruses(mammals","unit":"","general":"Free","special":"","col2":"15%","suffixes":[{"stat":"00","description":"Whales,dolphinsandporpoises(mammalsoftheorder Cetacea); manatees and dugongs (mammals of the orderSirenia);seals,sealionsandwalruses(mammals","unit":"","context":""}]},{"hts8":"01061300","description":"Camels and other camelids (Camelidae)","unit":"No","general":"Free","special":"","col2":"15%","suffixes":[{"stat":"00","description":"Camels and other camelids (Camelidae)","unit":"No","context":""}]},{"hts8":"01061400","description":"Rabbits and hares","unit":"No","general":"Free","special":"","col2":"15%","suffixes":[{"stat":"00","description":"Rabbits and hares","unit":"No","context":""}]},{"hts8":"01061930","description":"Foxes","unit":"No","general":"4.8%","special":"Free(A+,AU,BH, CL,CO,D,E,IL, JO,KR,MA,OM, P,PA,PE,S,SG)","col2":"15%","suffixes":[{"stat":"00","description":"Foxes","unit":"No","context":""}]},{"hts8":"01061991","description":"Other","unit":"","general":"Free","special":"","col2":"15%","suffixes":[{"stat":"20","description":"Dogs","unit":"No","context":""},{"stat":"95","description":"Other","unit":"","context":""}]},{"hts8":"01062000","description":"Reptiles (including snakes and turtles)","unit":"No","general":"Free","special":"","col2":"15%","suffixes":[{"stat":"00","description":"Reptiles (including snakes and turtles)","unit":"No","context":""}]},{"hts8":"01063100","description":"Birds of prey","unit":"","general":"1.8%","special":"Free(A,AU,BH,CL, CO,D,E,IL,JO, KR,MA,OM,P, PA,PE,S,SG)","col2":"20%","suffixes":[{"stat":"00","description":"Birds of prey","unit":"","context":""}]},{"hts8":"01063200","description":"Psittaciformes (including parrots, parakeets, macaws","unit":"","general":"1.8%","special":"Free(A,AU,BH,CL, CO,D,E,IL,JO, KR,MA,OM,P, PA,PE,S,SG)","col2":"20%","suffixes":[{"stat":"00","description":"Psittaciformes (including parrots, parakeets, macaws","unit":"","context":""}]},{"hts8":"01063300","description":"Ostriches; emus (Dromaius novaehollandiae)","unit":"No","general":"1.8%","special":"Free(A,AU,BH,CL, CO,D,E,IL,JO, KR,MA,OM,P, PA,PE,S,SG)","col2":"20%","suffixes":[{"stat":"00","description":"Ostriches; emus (Dromaius novaehollandiae)","unit":"No","context":""}]},{"hts8":"01063901","description":"Other","unit":"No","general":"1.8%","special":"Free(A,AU,BH,CL, CO,D,E,IL,JO, KR,MA,OM,P, PA,PE,S,SG)","col2":"20%","suffixes":[{"stat":"00","description":"Other","unit":"No","context":""}]},{"hts8":"01064100","description":"Bees","unit":"kg Free","general":"","special":"","col2":"15%","suffixes":[{"stat":"00","description":"Bees","unit":"kg Free","context":""}]},{"hts8":"01064900","description":"Other","unit":"","general":"Free","special":"","col2":"15%","suffixes":[{"stat":"10","description":"Leaf cutter bee larvae","unit":"kg","context":"Birds: / Insects:"},{"stat":"90","description":"Other","unit":"kg","context":""}]},{"hts8":"01069001","description":"Other","unit":"","general":"Free","special":"","col2":"15%","suffixes":[{"stat":"10","description":"Worms","unit":"kg","context":""},{"stat":"20","description":"Bait (other than worms)","unit":"kg","context":""},{"stat":"80","description":"Other","unit":"kg","context":""}]}];
-    var CH1_EU = [{"code6":"010121","heading":"0101","desc":"Pure-bred breeding animals","level":2},{"code6":"010129","heading":"0101","desc":"Other","level":2},{"code6":"010130","heading":"0101","desc":"Asses","level":1},{"code6":"010190","heading":"0101","desc":"Other","level":1},{"code6":"010221","heading":"0102","desc":"Pure-bred breeding animals","level":2},{"code6":"010229","heading":"0102","desc":"Other","level":2},{"code6":"010231","heading":"0102","desc":"Pure-bred breeding animals","level":2},{"code6":"010239","heading":"0102","desc":"Other","level":2},{"code6":"010290","heading":"0102","desc":"Other","level":1},{"code6":"010310","heading":"0103","desc":"Pure-bred breeding animals","level":1},{"code6":"010391","heading":"0103","desc":"Weighing less than 50 kg","level":2},{"code6":"010392","heading":"0103","desc":"Weighing 50 kg or more","level":2},{"code6":"010410","heading":"0104","desc":"Sheep","level":1},{"code6":"010420","heading":"0104","desc":"Goats","level":1},{"code6":"010511","heading":"0105","desc":"Fowls of the species Gallus domesticus","level":2},{"code6":"010512","heading":"0105","desc":"Turkeys","level":2},{"code6":"010513","heading":"0105","desc":"Ducks","level":2},{"code6":"010514","heading":"0105","desc":"Geese","level":2},{"code6":"010515","heading":"0105","desc":"Guinea fowls","level":2},{"code6":"010594","heading":"0105","desc":"Fowls of the species Gallus domesticus","level":2},{"code6":"010599","heading":"0105","desc":"Other","level":2},{"code6":"010611","heading":"0106","desc":"Primates","level":2},{"code6":"010612","heading":"0106","desc":"Whales, dolphins and porpoises (mammals of the order","level":2},{"code6":"010613","heading":"0106","desc":"Camels and other camelids (Camelidae)","level":2},{"code6":"010614","heading":"0106","desc":"Rabbits and hares","level":2},{"code6":"010619","heading":"0106","desc":"Other","level":2},{"code6":"010620","heading":"0106","desc":"Reptiles (including snakes and turtles)","level":1},{"code6":"010631","heading":"0106","desc":"Birds of prey","level":2},{"code6":"010632","heading":"0106","desc":"Psittaciformes (including parrots, parakeets, macaws and","level":2},{"code6":"010633","heading":"0106","desc":"Ostriches; emus (Dromaius novaehollandiae)","level":2},{"code6":"010639","heading":"0106","desc":"Other","level":2},{"code6":"010641","heading":"0106","desc":"Bees","level":2},{"code6":"010649","heading":"0106","desc":"Other","level":2},{"code6":"010690","heading":"0106","desc":"Other","level":1}];
-
-
-  var HTS_PAGE_URL = 'https://4m9b4axtfejc8.doubao.link/app/app_17j75a6s6p5';
-
-  var CH1_TITLES = {
-    '0101': 'Live horses, asses, mules and hinnies',
-    '0102': 'Live bovine animals',
-    '0103': 'Live swine',
-    '0104': 'Live sheep and goats',
-    '0105': 'Live poultry: chickens, ducks, geese, turkeys and guinea fowls',
-    '0106': 'Other live animals'
-  };
-
-  var HS = {};
-  HS_ENTRIES.forEach(function (entry) { HS[entry.code] = entry; });
-  /* Fill six-digit entries for chapter 01 from the real HTSUS file where the demo has none */
-  (function () {
-    var seen = {};
-    CH1_US.forEach(function (record) {
-      var code = record.hts8.slice(0, 6);
-      if (seen[code]) return;
-      seen[code] = true;
-      if (HS[code]) return;
-      var eu = CH1_EU.filter(function (row) { return row.code6 === code; })[0];
-      var title = eu ? eu.desc : record.description;
-      HS[code] = {
-        code: code,
-        rank: 0,
-        tags: {},
-        chapter: { num: '01', title: 'Live animals' },
-        heading: { num: code.slice(0, 4), title: CH1_TITLES[code.slice(0, 4)] || '' },
-        sub: { title: title },
-        short: title,
-        plain: '',
-        verify: [],
-        detail: { build: '', mixup: '', note: '' },
-        terms: [title.toLowerCase()]
-      };
-    });
-  })();
-
-  /* Local rows are placeholders, deliberately written with X characters. */
-  var US_HTS = {
-    '010129': [
-      { code: '010129XX01', desc: 'Live horses, other than pure-bred breeding animals', detail: 'Placeholder row for horses shipped for racing, riding or work. Real schedules also split by value and intended use.', checks: ['Live animal', 'Not breeding stock', 'Use declared'] }
-    ],
-    '010221': [
-      { code: '010221XX01', desc: 'Pure-bred breeding cattle', detail: 'Placeholder row for breeding cattle. Pedigree records support this line.', checks: ['Live animal', 'Pedigree attached', 'Breeding use declared'] }
-    ],
-    '020130': [
-      { code: '020130XX01', desc: 'Fresh or chilled boneless bovine meat', detail: 'Placeholder row for chilled boneless beef. Frozen product and bone-in cuts sit on other rows.', checks: ['Chilled, not frozen', 'Boneless', 'Cold chain documented'] }
-    ],
-    '040210': [
-      { code: '040210XX01', desc: 'Milk powder, fat content 1.5% or less', detail: 'Placeholder row for skimmed milk powder. Fat content drives the split inside the heading.', checks: ['Fat content stated', 'Powder form', 'Dairy establishment approved'] }
-    ],
-    '040900': [
-      { code: '040900XX01', desc: 'Natural honey', detail: 'Placeholder row for natural honey. Origin and botanical source are usually declared.', checks: ['No added sugar', 'Origin stated', 'Packaging declared'] }
-    ],
-    '050510': [
-      { code: '050510XX01', desc: 'Feathers and down for stuffing', detail: 'Placeholder row for cleaned stuffing down. Processing and sterilisation are recorded locally.', checks: ['Cleaned and treated', 'Stuffing use', 'Animal by-product rules met'] }
-    ],
-    '150910': [
-      { code: '150910XX01', desc: 'Virgin olive oil, in containers under 18 kg', detail: 'Local rows split virgin olive oil by pack size. Retail sizes sit here; bulk drums go to the next line.', checks: ['Virgin grade stated', 'Container size declared', 'Acidity on the certificate'] },
-      { code: '150910XX02', desc: 'Virgin olive oil, in containers of 18 kg or more', detail: 'The bulk line of the same subheading. Only the pack size differs from the row above.', checks: ['Virgin grade stated', 'Container size 18 kg or more', 'Acidity on the certificate'] }
-    ],
-    '160100': [
-      { code: '160100XX01', desc: 'Sausages and similar products, of pork', detail: 'Placeholder local row for pork sausages. Real schedules also split by species and by container size.', checks: ['Meat species stated', 'Net weight declared', 'Prepared, not raw'] }
-    ],
-    '250100': [
-      { code: '250100XX01', desc: 'Salt for food use, iodised', detail: 'Food-grade salt with iodine. Industrial and de-icing salt sit on a separate local line in real schedules.', checks: ['Food grade', 'Iodised or not stated', 'Purity declared'] }
-    ],
-    '280700': [
-      { code: '280700XX01', desc: 'Sulfuric acid, technical grade', detail: 'Placeholder row for technical acid. Concentration drives the real local split.', checks: ['Concentration stated', 'UN number on the transport document', 'Dangerous goods packing'] }
-    ],
-    '420221': [
-      { code: '420221XX01', desc: 'Handbags with outer surface of leather', detail: 'Local rows separate leather handbags from textile and plastic outers, which sit in other subheadings.', checks: ['Outer surface is leather', 'Handbag or shoulder bag', 'Lining material stated'] }
-    ],
-    '440711': [
-      { code: '440711XX01', desc: 'Pine wood sawn or chipped, over 6 mm thick', detail: 'Placeholder row for pine lumber. Real schedules split by thickness range and by species.', checks: ['Species is pine', 'Thickness declared', 'Phytosanitary certificate attached'] }
-    ],
-    '481910': [
-      { code: '481910XX01', desc: 'Corrugated cartons and boxes', detail: 'Placeholder row for corrugated shipping cartons. Folding cartons of solid board sit in the next subheading.', checks: ['Corrugated board', 'Carton or box', 'Dimensions declared'] }
-    ],
-    '710812': [
-      { code: '710812XX01', desc: 'Gold, unwrought, non-monetary', detail: 'Placeholder row for bullion. Fineness and form drive the real local split.', checks: ['Fineness stated', 'Non-monetary form', 'Licence where required'] }
-    ],
-    '720839': [
-      { code: '720839XX01', desc: 'Hot-rolled steel coil, under 3 mm', detail: 'Placeholder row for hot-rolled coil. Coated and pickled coil sit in later headings.', checks: ['Hot-rolled and coiled', 'Under 3 mm', 'Mill certificate attached'] }
-    ],
-    '860900': [
-      { code: '860900XX01', desc: 'Freight containers, including refrigerated', detail: 'Placeholder row for transport containers. Real schedules split by size and by refrigerated or dry.', checks: ['Multimodal container', 'Size and type stated', 'CSC plate valid'] }
-    ],
-    '901831': [
-      { code: '901831XX01', desc: 'Syringes, with or without needles', detail: 'Placeholder row for medical syringes. Sterile and non-sterile packing can be separated locally.', checks: ['Sterility stated', 'Single use or reusable', 'Device registration where required'] }
-    ],
-    '930400': [
-      { code: '930400XX01', desc: 'Air rifles, air pistols and similar arms', detail: 'Placeholder row for non-firearm arms. Energy limits and licensing differ by market.', checks: ['Operates by air or gas', 'Muzzle energy stated', 'Licence where required'] }
-    ],
-    '970300': [
-      { code: '970300XX01', desc: 'Original sculptures and statuary', detail: 'Placeholder row for original sculpture. Documentation of authorship drives the real local treatment.', checks: ['Original work', 'Artist documented', 'Not a reproduction'] }
-    ],
-    '010121': [
-      { code: '010121XX01', desc: 'Pure-bred breeding horses, registered with a breed association', detail: 'Local rows separate registered breeding stock from other pure-bred horses. The registration papers decide which row applies.', checks: ['Live animal', 'Stud book or breed association papers attached', 'Breeding use declared'] },
-      { code: '010121XX02', desc: 'Pure-bred breeding horses, other than registered stock', detail: 'A second local line for pure-bred horses whose papers are incomplete or from a registry the destination does not list.', checks: ['Live animal', 'Breeding use declared', 'Papers reviewed before entry'] }
-    ],
-    '610910': [
-      { code: '610910XX01', desc: 'Men\u2019s or boys\u2019 cotton knit T-shirts, singlets and vests', detail: 'Local schedules split the six-digit line by the wearer and by garment type. This row is the men\u2019s and boys\u2019 line for knit cotton T-shirts.', checks: ['Wearer is male, or unisex sizing is declared for men', 'Knitted or crocheted construction', 'Cotton content stated by weight'] },
-      { code: '610910XX02', desc: 'Women\u2019s or girls\u2019 cotton knit T-shirts, singlets and vests', detail: 'The women\u2019s and girls\u2019 line of the same six-digit subheading. The difference from the row above is the wearer, not the fabric.', checks: ['Wearer is female, or the cut is a women\u2019s style', 'Knitted or crocheted construction', 'Cotton content stated by weight'] },
-      { code: '610910XX03', desc: 'Other cotton knit tops, including tank tops and unisex styles', detail: 'A residual row for cotton knit tops that do not fit the two wearer lines above. Start here when the style is unisex or the wearer is not specified.', checks: ['Style is a vest, tank top or unisex T-shirt', 'No other row describes the garment more precisely', 'Cotton content stated by weight'] }
-    ],
-    '620520': [
-      { code: '620520XX01', desc: 'Men\u2019s or boys\u2019 woven cotton shirts, long or short sleeves', detail: 'Woven cotton shirts for men and boys sit under this local line. Sleeve length is collected here rather than at six digits.', checks: ['Woven fabric', 'Cut for men or boys', 'Front opening with buttons or a similar closure'] },
-      { code: '620520XX02', desc: 'Men\u2019s or boys\u2019 woven cotton work shirts and overshirts', detail: 'A separate local row for heavier work shirts and overshirts. The distinction is the intended use of the garment.', checks: ['Woven cotton', 'Intended as workwear or an overshirt', 'Not a uniform issued by an authority'] }
-    ],
-    '620630': [
-      { code: '620630XX01', desc: 'Women\u2019s or girls\u2019 woven cotton blouses and shirts', detail: 'The women\u2019s and girls\u2019 line for woven cotton tops with a front opening.', checks: ['Woven fabric', 'Cut for women or girls', 'Blouse or shirt construction'] },
-      { code: '620630XX02', desc: 'Women\u2019s or girls\u2019 woven cotton shirt-blouses and tunics', detail: 'Covers shirt-blouses and tunic-length styles that fall in the same subheading but are described differently locally.', checks: ['Woven cotton', 'Shirt-blouse or tunic length', 'Cut for women or girls'] }
-    ],
-    '691110': [
-      { code: '691110XX01', desc: 'Porcelain or china mugs and cups', detail: 'Local rows separate mugs and cups from plates and bowls, even though both sit in the same six-digit subheading.', checks: ['Body is porcelain or china', 'A drinking vessel, not a serving dish', 'Capacity and finish as declared'] },
-      { code: '691110XX02', desc: 'Porcelain or china plates, bowls and serving dishes', detail: 'The tableware side of the same subheading. Shape decides which local row applies.', checks: ['Body is porcelain or china', 'Used for serving or eating', 'Not a decorative display piece'] }
-    ],
-    '691200': [
-      { code: '691200XX01', desc: 'Stoneware and earthenware mugs and cups', detail: 'Non-porcelain ceramic drinking vessels. The body material separates this row from the porcelain line.', checks: ['Ceramic body that is not porcelain or china', 'A drinking vessel', 'Glaze described if relevant'] },
-      { code: '691200XX02', desc: 'Other ceramic tableware and kitchenware', detail: 'A residual row for ceramic plates, bowls and kitchen items that are not porcelain.', checks: ['Ceramic body that is not porcelain', 'Table or kitchen use', 'Not a purely ornamental article'] }
-    ],
-    '640399': [
-      { code: '640399XX01', desc: 'Leather-upper footwear, men\u2019s sizes', detail: 'Local rows often separate footwear by the wearer, then by upper and sole material.', checks: ['Upper is leather', 'Outer sole material stated', 'Men\u2019s sizing'] },
-      { code: '640399XX02', desc: 'Leather-upper footwear, women\u2019s sizes', detail: 'The women\u2019s line of the same six-digit subheading.', checks: ['Upper is leather', 'Outer sole material stated', 'Women\u2019s sizing'] }
-    ]
-  };
-
-  /* Extra destinations are placeholders with deliberately thin demo coverage. */
-  var EU_TARIFF = {
-    '010121': [
-      { code: '010121XX01', desc: 'Pure-bred breeding horses (EU placeholder line)', detail: 'Placeholder for the TARIC line under 010121. Real EU rows can run beyond ten digits, so treat this as illustrative only.', checks: ['Live animal', 'Breeding papers attached', 'Entry point and health certificate stated'] }
-    ],
-    '610910': [
-      { code: '610910XX01', desc: 'Knitted cotton T-shirts, men\u2019s or boys\u2019 (EU placeholder line)', detail: 'Placeholder for the EU TARIC line under 610910. The real schedule splits this subheading by the wearer, as the US rows do.', checks: ['Wearer stated on the commercial invoice', 'Knitted or crocheted construction', 'Cotton content by weight'] },
-      { code: '610910XX02', desc: 'Knitted cotton T-shirts, women\u2019s or girls\u2019 (EU placeholder line)', detail: 'The women\u2019s and girls\u2019 placeholder line of the same subheading. Only the wearer differs from the row above.', checks: ['Wearer stated on the commercial invoice', 'Knitted or crocheted construction', 'Cotton content by weight'] }
-    ],
-    '691110': [
-      { code: '691110XX01', desc: 'Porcelain or china tableware (EU placeholder line)', detail: 'Placeholder for the EU TARIC line under 691110. Real EU rows are longer than ten digits in some cases, so treat this as illustrative only.', checks: ['Body is porcelain or china', 'Table or kitchen use', 'Not a decorative article'] }
-    ]
-  };
-
-  var CN_TARIFF = {
-    '010121': [
-      { code: '010121XX01', desc: 'Pure-bred breeding horses (China placeholder line)', detail: 'Placeholder for the China tariff line under 010121. The real schedule adds two digits to the eight-digit national code.', checks: ['Live animal', 'Quarantine permit arranged', 'Breeding use declared'] }
-    ],
-    '610910': [
-      { code: '610910XX01', desc: 'Cotton knit T-shirts, men\u2019s or boys\u2019 (China placeholder line)', detail: 'Placeholder for a China tariff line under 610910, included so three markets can be compared in the chapter flow.', checks: ['Knitted construction', 'Cotton content by weight', 'Wearer stated on the invoice'] },
-      { code: '610910XX02', desc: 'Cotton knit T-shirts, women\u2019s or girls\u2019 (China placeholder line)', detail: 'The women\u2019s and girls\u2019 placeholder line of the same six-digit subheading.', checks: ['Knitted construction', 'Cotton content by weight', 'Wearer stated on the invoice'] }
-    ],
-    '691110': [
-      { code: '691110XX01', desc: 'Porcelain or china tableware (China placeholder line)', detail: 'Placeholder for a China tariff line under 691110, kept deliberately simple for the demo.', checks: ['Body is porcelain or china', 'Table or kitchen use', 'Not a decorative article'] }
-    ]
-  };
-
-  var COUNTRIES = [
-    { id: 'US', name: 'United States', system: 'HTSUS', digits: 10, rows: US_HTS },
-    { id: 'EU', name: 'European Union', system: 'TARIC', digits: 10, rows: EU_TARIFF },
-    { id: 'CN', name: 'China', system: 'China Tariff', digits: 10, rows: CN_TARIFF }
-  ];
-
-  function countryById(id) {
-    for (var i = 0; i < COUNTRIES.length; i++) {
-      if (COUNTRIES[i].id === id) return COUNTRIES[i];
-    }
-    return COUNTRIES[0];
-  }
-
   var CHAPTERS = [
     { range: '01\u201305', from: 1, to: 5, label: 'Live animals and animal products' },
     { range: '06\u201314', from: 6, to: 14, label: 'Vegetable products' },
@@ -731,8 +552,107 @@
     { range: '93', from: 93, to: 93, label: 'Arms and ammunition' },
     { range: '94\u201396', from: 94, to: 96, label: 'Furniture and other goods' },
     { range: '97', from: 97, to: 97, label: 'Works of art' },
-    { range: '99', from: 99, to: 99, label: 'Special provisions' }
+    { range: '98', from: 98, to: 98, label: 'Special provisions' }
   ];
 
 
-window.HSDATA = { HS_ENTRIES: HS_ENTRIES, CH1_US: CH1_US, CH1_EU: CH1_EU, US_HTS: US_HTS, EU_TARIFF: EU_TARIFF, CN_TARIFF: CN_TARIFF, CHAPTERS: CHAPTERS, CH1_TITLES: CH1_TITLES };
+// A shirt needs a wearer and a construction as well as a fiber. Keep the
+// alternatives separate so adding a qualifier can only narrow the list.
+export const SHIRTS = [
+  { wearer: "men", construction: "woven", cotton: "620520", polyester: "620530", other: "620590" },
+  { wearer: "women", construction: "woven", cotton: "620630", polyester: "620640", silk: "620610", wool: "620620", other: "620690" },
+  { wearer: "men", construction: "knitted", cotton: "610510", polyester: "610520", other: "610590" },
+  { wearer: "women", construction: "knitted", cotton: "610610", polyester: "610620", other: "610690" },
+]
+
+// Whole product names only. A broad term should never override a more
+// specific description such as "wood wool" or "notebook computer".
+export const PRODUCT_CHOICES = [
+  { names: ["cotton t shirt", "cotton tshirt"], code: "610910", alternatives: ["620520"] },
+  { names: ["t shirt", "tshirt", "tee", "singlet", "tank top", "vest top"], codes: ["610910", "610990"],
+    prompt: "Check which fiber predominates by weight." },
+  { names: ["shoe", "sneaker", "trainer", "running shoe"], codes: ["640299", "640399", "640411", "640419"],
+    prompt: "Check the upper and sole materials and whether these are sports shoes." },
+  { names: ["boot"], codes: ["640291", "640391", "640419"],
+    prompt: "Check upper and sole materials, ankle coverage and intended use." },
+  { names: ["leather boot"], codes: ["640391"],
+    prompt: "Check ankle coverage, the sole and any special use." },
+  { names: ["computer", "personal computer", "pc"], codes: ["847130", "847141", "847149", "847150"],
+    prompt: "Choose the computer type or describe its configuration." },
+  { names: ["desktop computer", "desktop pc"], codes: ["847141", "847149", "847150"],
+    prompt: "Choose the configuration of the desktop computer." },
+  { names: ["computer mouse", "computer keyboard"], code: "847160" },
+  { names: ["computer parts", "computer accessories"], codes: ["847330"],
+    prompt: "Check whether the part has a more specific heading." },
+  { names: ["laptop case", "laptop sleeve", "laptop bag", "computer bag", "notebook bag", "notebook computer bag", "laptop backpack"],
+    codes: ["420211", "420212", "420219", "420291", "420292", "420299"],
+    prompt: "Check the type of carrying case and its outer material." },
+  { names: ["leather laptop case", "leather laptop bag"], codes: ["420211", "420291"],
+    prompt: "Check the type of carrying case and confirm the exterior is leather." },
+  { names: ["laptop battery", "laptop batteries", "notebook battery", "battery for laptop"], codes: ["850760", "850750", "850780"],
+    prompt: "Check the chemistry of the rechargeable battery." },
+  { names: ["laptop charger", "laptop power adapter", "laptop adapter"], codes: ["850440"],
+    prompt: "Confirm the adapter converts electrical power." },
+  { names: ["wool", "sheep wool"], codes: ["510111", "510119", "510121", "510129", "510130", "510510", "510521", "510529"],
+    prompt: "Choose how the wool was processed, or specify the finished product." },
+  { names: ["shorn wool"], codes: ["510111", "510121"],
+    prompt: "Choose greasy or degreased wool." },
+  { names: ["wood wool", "wood flour"], code: "440500" },
+  { names: ["wool sweater", "wool pullover", "wool cardigan"], code: "611011" },
+  { names: ["coffee", "coffee beans"], codes: ["090111", "090112", "090121", "090122"],
+    prompt: "Check the roast and whether the coffee is decaffeinated." },
+  { names: ["coffee mug"], codes: ["691200", "691110", "392410"],
+    prompt: "Choose the material of the mug or refine the description." },
+  { names: ["coffee table"], codes: ["940360", "940320", "940370", "940382", "940383", "940389"],
+    prompt: "Check the main material of the table." },
+  { names: ["wooden table", "wood table", "wooden coffee table", "wood coffee table"], codes: ["940360"],
+    prompt: "Confirm this is wooden furniture and check its intended use." },
+  { names: ["metal table", "metal coffee table"], codes: ["940320"],
+    prompt: "Confirm this is metal furniture and check its intended use." },
+  { names: ["plastic table", "plastic coffee table"], codes: ["940370"],
+    prompt: "Confirm this is plastic furniture and check its intended use." },
+  { names: ["coffee machine", "electric coffee machine", "electric coffee maker", "coffee maker", "coffeemaker", "espresso machine", "espresso maker"], codes: ["851671", "841981"],
+    prompt: "Check whether the machine is for domestic or commercial use." },
+]
+
+// Short names for the picker, including distinctions omitted in some
+// six-digit leaf titles. Keep the full catalog text in the result details.
+export const OPTION_LABELS = {
+  "620590": "Men’s or boys’ woven shirts, other fibers including linen",
+  "620690": "Women’s or girls’ woven shirts, other fibers including linen",
+  "610590": "Men’s or boys’ knit shirts, other fibers including linen",
+  "610690": "Women’s or girls’ knit shirts, other fibers including linen",
+  "420211": "Briefcases and similar cases, leather exterior",
+  "420212": "Briefcases and similar cases, plastic or textile exterior",
+  "420219": "Briefcases and similar cases, other exterior",
+  "420291": "Other bags, leather exterior",
+  "420292": "Other bags, plastic sheeting or textile exterior",
+  "420299": "Other bags, other exterior",
+  "850760": "Lithium-ion batteries",
+  "850750": "Nickel-metal hydride batteries",
+  "850780": "Other storage batteries",
+  "851671": "Domestic electric coffee or tea makers",
+  "841981": "Non-domestic machinery for making hot drinks or heating food",
+  "940360": "Other wooden furniture",
+  "940320": "Other metal furniture",
+  "940370": "Plastic furniture",
+  "940382": "Bamboo furniture",
+  "940383": "Rattan furniture",
+  "940389": "Furniture of other materials",
+  "847130": "Portable computers up to 10 kg",
+  "847141": "Computer with processing and input/output in one housing",
+  "847149": "Other computers supplied as systems",
+  "847150": "Separate processing units",
+  "847160": "Input or output units, including keyboards",
+  "847330": "Parts and accessories for machines of heading 8471",
+  "510111": "Greasy wool, shorn",
+  "510119": "Other greasy wool",
+  "510121": "Degreased wool, shorn, not carbonized",
+  "510129": "Other degreased wool, not carbonized",
+  "510130": "Carbonized wool",
+  "510510": "Carded wool",
+  "510521": "Combed wool in fragments",
+  "510529": "Wool tops and other combed wool",
+}
+
+export { HS_ENTRIES, CHAPTERS }

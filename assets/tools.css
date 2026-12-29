@@ -24,18 +24,12 @@
 }
 .tl-hero .zip-globe{top:-16%;right:max(-40px,calc((100% - 1680px)/2))}
 .tl-hero h1{
-  max-width:900px;margin:0 0 18px;color:#fff;
+  max-width:900px;margin:0 0 12px;color:#fff;
   font-size:62px;font-weight:700;line-height:1.05;letter-spacing:-.03em;
 }
+.tl-hero h1,.tl-name{text-wrap:balance}
+.tl-lede,.tl-desc{text-wrap:pretty}
 .tl-lede{max-width:600px;margin:0;color:#c6d5f2;font-size:18px;line-height:28px}
-.tl-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.tl-meta span{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:4px 11px;border-radius:999px;
-  background:rgba(255,255,255,.1);color:#dce6fa;
-  font-size:12.5px;line-height:1.5;
-}
-
 /* ===== Section =====
    No heading of its own: the hero carries it, so the band is just the card
    grid and the padding that separates it from the hero above. */
@@ -47,11 +41,11 @@
 
 /* ===== Card grid =====
    auto-fill keeps the row full at any width and leaves room for more tools:
-   the next card drops into the grid without any layout change. 360px keeps
-   the description at a comfortable measure — four columns at 1440 was too
-   tight to read. */
+   the next card drops into the grid without any layout change. 340px keeps
+   the description at a comfortable measure on desktop. Let two cards fit
+   side by side at tablet widths. */
 .tl-grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
   gap:16px;
 }
 .tl-card{
@@ -62,7 +56,7 @@
   color:inherit;text-decoration:none;
   transition:border-color .16s ease;
 }
-.tl-card:hover,.tl-card:focus-visible{border-color:var(--brand-line)}
+.tl-card:focus-visible{border-color:var(--brand-line)}
 .tl-mark{
   display:grid;place-items:center;
   width:52px;height:52px;border-radius:10px;
@@ -76,7 +70,7 @@
   font-size:17px;font-weight:600;line-height:1.4;
 }
 .tl-desc{
-  display:block;margin-top:6px;
+  display:block;margin-top:4px;max-width:65ch;
   font-size:13.5px;line-height:1.65;color:var(--body);
 }
 .tl-card:hover .tl-name{color:var(--brand)}
@@ -102,7 +96,6 @@
   .tl-hero h1{font-size:34px}
 }
 @media (max-width:767px){
-  .tl-section{padding-left:20px;padding-right:20px}
   .tl-grid{grid-template-columns:minmax(0,1fr);gap:12px}
   .tl-card{grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px}
   .tl-mark{width:44px;height:44px;border-radius:9px;font-size:12px}

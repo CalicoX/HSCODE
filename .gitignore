@@ -1,3 +1,8 @@
 .DS_Store
 *.log
 node_modules/
+
+# Local browser bundle produced by npm run build
+/assets/ui.js
+/test-results/
+/playwright-report/

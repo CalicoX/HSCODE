@@ -1,0 +1,27 @@
+{
+  "name": "17track-hscode",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.jsx --bundle --minify --tsconfig=jsconfig.json --target=es2020 --outfile=assets/ui.js",
+    "dev": "node server.mjs --dev",
+    "start": "npm run build && node server.mjs",
+    "test": "node --test tests/verification.node.mjs && playwright test"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.96.0",
+    "papaparse": "^5.7.2",
+    "radix-ui": "^1.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "read-excel-file": "^9.3.32",
+    "svg-captcha": "^1.4.0",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "esbuild": "^0.28.2"
+  }
+}
