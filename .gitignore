@@ -6,3 +6,5 @@ node_modules/
 /assets/ui.js
 /test-results/
 /playwright-report/
+/.vercel/
+/public/

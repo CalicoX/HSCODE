@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build && mkdir -p public && cp -R index.html hts.html schedule-b.html tools.html assets public/",
+  "outputDirectory": "public"
+}

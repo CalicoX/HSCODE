@@ -21,6 +21,12 @@ npm test
 
 The build produces the ignored file `assets/ui.js`. Use `npm start` to build and serve the minified version. The batch-copy API requires the Node server. A static host alone cannot validate batch copies. Tests use port 4180 and start a development server when needed.
 
+## Vercel
+
+[vercel.json](vercel.json) builds the client and copies the four HTML pages and `assets/` into `public/`. The [batch-copy function](api/batch-copy.js) serves `/api/batch-copy` with the same verification handler as the local server. Verification sessions and attempt limits are per instance and can reset on a cold start.
+
+Run `vercel build --prod` to check the deployment output. Verify that `.vercel/output/static/` contains the pages and `assets/ui.js`, and that `.vercel/output/functions/api/batch-copy.func/` exists.
+
 ## Search and files
 
 - Enter one English product description or code per line. Enter adds a line. Ctrl+Enter or Command+Enter submits up to 50 nonempty lines. Duplicates and input order are retained.
