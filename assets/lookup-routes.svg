@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-240 0 1920 680" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="fade">
+      <stop offset=".38" stop-color="white" stop-opacity="0"/>
+      <stop offset=".53" stop-color="white"/>
+      <stop offset=".64" stop-color="white"/>
+      <stop offset=".91" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="sky"><rect x="-240" y="0" width="1920" height="680" fill="url(#fade)"/></mask>
+    <radialGradient id="earth">
+      <stop offset=".63" stop-color="#1745c3" stop-opacity="0"/>
+      <stop offset=".88" stop-color="#1051e2" stop-opacity=".55"/>
+      <stop offset=".97" stop-color="#1d73fa" stop-opacity=".84"/>
+      <stop offset=".991" stop-color="#338fff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#7dd9ff" stop-opacity=".92"/>
+    </radialGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fff"/>
+      <stop offset=".12" stop-color="#b2ecff" stop-opacity=".78"/>
+      <stop offset=".36" stop-color="#3bcdff" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#3870eb" stop-opacity="0"/>
+    </radialGradient>
+    <g id="point">
+      <circle r="22" fill="url(#light)"/>
+      <circle r="6" stroke="#d4f4ff" stroke-opacity=".65" stroke-width="1"/>
+      <circle r="2.75" fill="#fff"/>
+    </g>
+    <linearGradient id="flow" x1="-200" y1="600" x2="1160" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#539aff" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#5e9fff" stop-opacity=".55"/>
+      <stop offset=".49" stop-color="#77bfff" stop-opacity=".78"/>
+      <stop offset=".82" stop-color="#386afe" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#547aff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="traffic">
+      <stop stop-color="#addbff" stop-opacity=".35"/>
+      <stop offset=".55" stop-color="#bcf7ff" stop-opacity=".99"/>
+      <stop offset="1" stop-color="#b7dfff" stop-opacity=".55"/>
+    </linearGradient>
+    <filter id="blur" x="-40%" y="-50%" width="180%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <clipPath id="cap"><circle cx="1040" cy="960" r="879"/></clipPath>
+    <path id="sweep" d="M-214 497C149 854 797 731 1200 306"/>
+    <path id="route" d="M824 139Q871 8 952 115"/>
+  </defs>
+  <!-- Horizon and routes above the lookup form. -->
+  <g mask="url(#sky)">
+    <circle cx="1040" cy="960" r="879" fill="url(#earth)" stroke="#b9ebff" stroke-width="1" stroke-opacity=".88"/>
+    <path d="M412 345A879 879 0 0 1 1600 283" stroke="#1bdeff" stroke-width="9" filter="url(#blur)" opacity=".62"/>
+    <g clip-path="url(#cap)" stroke="#b5e3ff" stroke-opacity=".19" stroke-width=".83">
+      <path d="M484 324Q802 56 1400 113M514 390Q815 47 1400 166M583 449Q787 74 1400 225M670 491Q766 129 1400 304"/>
+      <path d="M635 180Q899 128 1265 346"/>
+      <path d="M719 130Q854 117 1316 287M815 100Q937 93 1366 238M919 83Q1016 96 1415 201M1028 79Q1158 98 1500 196"/>
+    </g>
+    <path d="M508 101Q685 8 824 139Q1009 18 1201 178" stroke="url(#traffic)" stroke-dasharray="2 4" stroke-linecap="round" opacity=".7"/>
+    <path d="M952 115Q1095 -12 1264 110M700 251Q794 56 952 115" stroke="url(#traffic)" opacity=".65"/>
+    <use href="#route" stroke="#6ac5ff" stroke-width="4" filter="url(#blur)"/>
+    <use href="#route" stroke="url(#traffic)" stroke-width="1.5"/>
+    <use href="#point" x="824" y="139"/>
+    <use href="#point" x="952" y="115"/>
+  </g>
+  <!-- The lower arcs stay clear of the controls. -->
+  <g stroke="url(#flow)">
+    <use href="#sweep" stroke-width="22" filter="url(#blur)" opacity=".7"/>
+    <use href="#sweep" stroke-width="1"/>
+    <g stroke-width=".8" opacity=".42">
+      <path d="M-214 417C80 903 830 686 1200 283"/>
+      <path d="M-214 333C22 931 830 688 1200 247"/>
+      <path d="M-214 280C-8 966 833 686 1200 216"/>
+      <path d="M-214 236C-48 1029 892 662 1200 185"/>
+      <path d="M-214 697C220 652 530 523 1200 654"/>
+    </g>
+  </g>
+</svg>
