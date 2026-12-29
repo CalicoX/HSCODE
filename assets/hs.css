@@ -35,26 +35,58 @@
 .hs-hero{
   position:relative;overflow:clip;color:#fff;
   background:
-    radial-gradient(ellipse 40% 67% at 63% 24%,#185ad1,#103689 41%,transparent 98%),
-    radial-gradient(ellipse 64% 95% at 17% 119%,#1455bf,#0c378a 44%,transparent 94%),
-    linear-gradient(127deg,#061b4b,#061f5c 36%,#081f5a 68%,#04183d);
-  border-bottom:1px solid rgba(255,255,255,.08);
+    radial-gradient(ellipse 64% 76% at 55% 10%,#212e52,transparent),
+    linear-gradient(120deg,#0e1731,#162647 56%,#0c1732);
 }
+
+/* Keep the glow at the outer edges, away from the heading and editor. */
 .hs-hero::before,.hs-hero::after{
-  /* The central 1440 units of the 1920-wide artwork align with the content. */
-  position:absolute;inset:0;max-width:1920px;margin-inline:auto;pointer-events:none;
-  background-position:center;background-size:min(133.333%,1920px) 100%;background-repeat:no-repeat;
+  content:"";position:absolute;pointer-events:none;
 }
-.hs-hero::before{content:"";background-image:url("lookup-routes.svg")}
+.hs-hero::before{
+  width:74%;height:150px;top:-76px;left:28%;
+  background:
+    radial-gradient(ellipse 28% 25% at 37% 50%,#816cce40,transparent),
+    radial-gradient(ellipse 43% 42% at 64% 47%,#417de94a,transparent),
+    radial-gradient(ellipse 45% 46% at 48% 49%,#50539047,transparent);
+}
+.hs-hero::after{
+  width:105%;height:300px;bottom:-156px;left:-14%;
+  background:
+    radial-gradient(ellipse 26% 22% at 56% 55%,#836acc52,transparent),
+    radial-gradient(ellipse 19% 16% at 30% 53%,#528bdf54,transparent),
+    radial-gradient(ellipse 36% 40% at 28% 55%,#456ce36b,transparent),
+    radial-gradient(ellipse 44% 48% at 55% 50%,#2663bc47,transparent);
+}
+
+/* The fixed mask keeps the heading clear. The second mask moves a soft
+   highlight over the dots while the globe turns. */
+.hs-hero .zip-globe{
+  top:14px;right:max(16%,50% - 490px);transform:translateY(-8%);
+  width:min(54vw,720px);height:auto;aspect-ratio:1;opacity:.36;
+  mask-image:linear-gradient(90deg,transparent 13%,#000 32%),
+    linear-gradient(112deg,#0008 32%,#000 50%,#0008 68%);
+  mask-size:100% 100%,280% 100%;mask-composite:intersect;mask-position:center;
+}
+@keyframes hs-edge-glow{
+  0%{transform:translateX(-13%) scaleX(.95);opacity:.68}
+  55%{opacity:1}
+  100%{transform:translateX(14%) scaleX(1.14);opacity:.8}
+}
+@keyframes hs-globe-light{
+  from{mask-position:center,100% 0}
+  to{mask-position:center,0 0}
+}
 @media (prefers-reduced-motion:no-preference){
-  /* Only the small highlights move. Keep them behind the content and fade
-     them out while typing or using a menu rendered outside the form. */
-  .hs-hero::after{
-    content:"";background-image:url("lookup-signals.svg");
-    transition:opacity .35s ease;
+  .hs-hero::before{animation:hs-edge-glow 9s ease-in-out -3s infinite alternate}
+  .hs-hero::after{animation:hs-edge-glow 12s ease-in-out -7s infinite alternate-reverse}
+  .hs-hero .zip-globe{animation:hs-globe-light 14s linear -4s infinite}
+  /* A portalled menu moves keyboard focus outside the hero. */
+  .hs-hero:is(:focus-within,:has([aria-expanded="true"]))::before,
+  .hs-hero:is(:focus-within,:has([aria-expanded="true"]))::after,
+  .hs-hero:is(:focus-within,:has([aria-expanded="true"])) .zip-globe{
+    animation-play-state:paused;
   }
-  .hs-hero:focus-within::after,
-  .hs-hero:has([aria-expanded="true"])::after{opacity:0}
 }
 .hs-hero-inner{
   position:relative;z-index:2;box-sizing:border-box;
@@ -67,11 +99,9 @@
 @media (min-width:1024px){
   /* Anchor the title to the ad's top edge so validation cannot move the form. */
   .hs-hero-copy{align-self:start;margin-top:64px}
-  /* Leave space for the longer title without fading the lower arcs. */
-  [data-page="schedule-b"] .hs-hero::before,[data-page="schedule-b"] .hs-hero::after{
-    mask-image:
-      linear-gradient(90deg,transparent min(55%,50% + 64px),#000 min(58%,50% + 104px)),
-      linear-gradient(transparent 28%,#000 48%);
+  [data-page="schedule-b"] .hs-hero .zip-globe{
+    mask-image:linear-gradient(90deg,transparent 46%,#000 59%),
+      linear-gradient(112deg,#0008 32%,#000 50%,#0008 68%);
   }
 }
 .hs-hero h1{
@@ -79,6 +109,7 @@
   font-size:62px;font-weight:700;line-height:1.05;letter-spacing:-.03em;
 }
 /* ===== Ad slot (same responsive sizes as the ZIP Code page) ===== */
+.hs-hero :is(.hero-ad,.banner-ad){border-radius:var(--radius)}
 .hs-ad{
   container-type:inline-size;min-width:0;
   width:100%;max-width:970px;margin-top:18px;
@@ -915,15 +946,12 @@
   .hs-hero h1{font-size:46px;max-width:none}
 }
 @media (max-width:1023px){
-  .hs-hero{
-    background:
-      radial-gradient(ellipse 52% 104% at 101% 4%,#185ada,transparent 94%),
-      radial-gradient(ellipse 76% 104% at 0% 111%,#164fc2,transparent 96%),
-      linear-gradient(127deg,#061b4b,#092963 64%,#051d48);
-  }
-  .hs-hero::before,.hs-hero::after{
-    background-size:166% 400px;background-position:12% top;
-    mask-image:linear-gradient(90deg,#000,transparent 29%,transparent 76%,#000 98%);
+  .hs-hero::before{height:66px;top:-37px;left:16%}
+  .hs-hero::after{height:120px;bottom:-61px;left:-15%;width:128%}
+  .hs-hero .zip-globe{
+    top:-25px;right:-16vw;width:64vw;opacity:.29;
+    mask-image:linear-gradient(90deg,transparent 42%,#000 66%),
+      linear-gradient(112deg,#0008 32%,#000 50%,#0008 68%);
   }
   .hs-hero-inner{grid-template-columns:minmax(0,1fr);gap:32px}
   .hs-hero .hero-ad{display:none}
@@ -944,10 +972,7 @@
   /* The rail ad is hidden below 1024px, so on a phone the banner slot takes
      its place directly under the header. Flex order lifts it above the page
      title without moving markup. */
-  .hs-hero::before,.hs-hero::after{
-    background-size:180% 340px;background-position:12% 78px;
-    mask-image:linear-gradient(90deg,#000,transparent 29%,transparent 84%,#000 94%);
-  }
+  .hs-hero .zip-globe{top:0;right:-33vw;width:88vw}
   .hs-hero-copy{display:flex;flex-direction:column}
   .hs-hero-copy > *{min-width:0}
   .hs-tool{margin-top:18px}
@@ -972,14 +997,8 @@
   .hide-sm{display:none}
 }
 @media (max-width:559px){
-  .hs-hero::before,.hs-hero::after{
-    background-size:160% 264px;background-position:4% 64px;
-    mask-image:linear-gradient(90deg,#000,transparent 29%,transparent calc(50% + 118px),#000 98%);
-  }
-  [data-page="schedule-b"] .hs-hero::before,[data-page="schedule-b"] .hs-hero::after{
-    background-position:-9% 76px;
-    mask-image:linear-gradient(90deg,#000,transparent 29%,transparent min(94%,50% + 160px),#000);
-  }
+  .hs-hero .zip-globe{right:-39vw}
+  [data-page="schedule-b"] .hs-hero .zip-globe{right:-46vw}
   .hs-hero-inner{padding-top:16px;padding-bottom:24px}
   .hs-hero h1{font-size:28px;line-height:1.12}
   .chapter-grid{gap:8px;margin-top:18px}
