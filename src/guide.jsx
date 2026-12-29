@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
-import { ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, CodeXml, LayoutGrid, Package, Search, Truck, Undo2 } from "lucide-react"
+import { ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, LayoutGrid, Search, Truck } from "lucide-react"
 import { Card } from "@/components/ui/card"
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import { SolutionArt } from "@/solution-art"
 import { site, tools } from "@/tools"
 import articles from "@/articles.json"
@@ -37,21 +36,24 @@ function GuideNav() {
       window.removeEventListener("resize", update)
     }
   }, [])
-  useEffect(() => {
+  useLayoutEffect(() => {
     const list = bar.current.firstElementChild
     function reveal() {
       const active = list.querySelector("[aria-current]")
       if (list.scrollWidth <= list.clientWidth) return
       const a = active.getBoundingClientRect()
       const b = list.getBoundingClientRect()
-      if (a.left < b.left + 16 || a.right > b.right - 16) list.scrollLeft += (a.left + a.right - b.left - b.right) / 2
+      if (a.left < b.left + 16 || a.right > b.right - 16) {
+        list.scrollBy({left: (a.left + a.right - b.left - b.right) / 2})
+      }
     }
+    reveal()
     const observer = new ResizeObserver(reveal)
     observer.observe(list)
     return () => observer.disconnect()
   }, [current])
   return <div className="hs-guide-bar" ref={bar}>
-    <nav aria-label="Lookup resources" className="shell hs-tabs" data-variant="line">
+    <nav aria-label="Lookup resources" className="hs-tabs" data-variant="pill">
       {sections.map(([id, label, Icon]) =>
         <a className="hs-tab" key={id} href={"#" + id} aria-current={current === id ? "location" : undefined}>
           <Icon size={16} aria-hidden="true"/><span data-label={label}>{label}</span>
@@ -83,58 +85,30 @@ function Instructions({ system }) {
 }
 
 const solutions = [
-  ["order-tracking", "Order Tracking", "Give customers a branded page to track orders across carriers and receive delivery updates.", Package],
-  ["api", "Tracking API", "Connect your store or logistics system to shipment events from multiple carriers with one API.", CodeXml],
-  ["returns", "Returns", "Let shoppers request a return or exchange, then manage approvals and track returned parcels in one place.", Undo2],
+  ["order-tracking", "Order Tracking", "Give shoppers a branded tracking page with delivery updates for every order."],
+  ["api", "Tracking API", "Connect to multiple carriers through one API and get shipment updates via webhooks."],
+  ["returns", "Returns", "Let shoppers choose an exchange or refund and track their return in one place."],
 ]
 
 function Solutions() {
-  const [vertical, setVertical] = useState(false)
-  const [active, setActive] = useState(solutions[0][0])
-  const selection = useRef(null)
-  const previous = useRef(null)
-
-  function selectSolution(id) {
-    // Capture the current visual position, including an interrupted slide.
-    previous.current = selection.current?.getBoundingClientRect()
-    setActive(id)
+  function revealCard(event) {
+    const card = event.currentTarget
+    if (card.matches(":focus-visible") && card.parentElement.scrollWidth > card.parentElement.clientWidth) {
+      card.scrollIntoView({inline:"center", block:"nearest", behavior:"instant"})
+    }
   }
-
-  useLayoutEffect(() => {
-    const from = previous.current
-    const marker = selection.current
-    if (!from || !marker || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    const to = marker.getBoundingClientRect()
-    if (!to.width || !to.height) return
-    marker.animate([
-      { transform: `translate(${from.x - to.x}px, ${from.y - to.y}px) scale(${from.width / to.width}, ${from.height / to.height})` },
-      { transform: "none" },
-    ], { duration: 260, easing: "cubic-bezier(.22,.8,.25,1)" })
-  }, [active])
-
-  useEffect(() => {
-    const media = window.matchMedia("(min-width:768px)")
-    const update = () => setVertical(media.matches)
-    update()
-    media.addEventListener("change", update)
-    return () => media.removeEventListener("change", update)
-  }, [])
-  return <section className="shell resource" id="solutions">
-    <h2>Shipping Solutions for Your Business</h2>
-    <Tabs value={active} onValueChange={selectSolution} className="solution-tabs" orientation={vertical ? "vertical" : "horizontal"}>
-      <TabsList aria-label="Shipping solutions">
-        {solutions.map(([id, name, , Icon]) => <TabsTrigger key={id} value={id}>
-          {id === active && <span ref={selection} className="solution-selection" aria-hidden="true"/>}
-          <span className="solution-icon"><Icon size={18}/></span>{name}<ArrowRight size={16}/>
-        </TabsTrigger>)}
-      </TabsList>
-      {solutions.map(([id, name, description]) => <TabsContent value={id} key={id} forceMount inert={id !== active}>
-        <SolutionArt solution={id}/>
-        <h3>{name}</h3>
-        <p>{description}</p>
-        <a href={site + "/" + id} aria-label={"Learn More about " + name}>Learn More <ArrowRight size={16}/></a>
-      </TabsContent>)}
-    </Tabs>
+  return <section className="shell resource" id="solutions" aria-labelledby="solutions-title">
+    <h2 id="solutions-title">Shipping Solutions for Your Business</h2>
+    <div className="solution-grid">
+      {solutions.map(([id, name, description]) => <Card key={id} asChild className="solution-card">
+        <a href={site + "/" + id} aria-labelledby={"solution-" + id} onFocus={revealCard}>
+          <SolutionArt solution={id}/>
+          <h3 id={"solution-" + id}>{name}</h3>
+          <p>{description}</p>
+          <span className="solution-link">Learn More <ArrowRight size={16} aria-hidden="true"/></span>
+        </a>
+      </Card>)}
+    </div>
   </section>
 }
 
@@ -197,8 +171,12 @@ export function Guide({ page }) {
     <section className="shell resource" id="free-tools">
       <h2>More Free Tools</h2>
       <div className="resource-grid">
-        {related.map(({name, href, description, icon:Icon}) => <Card asChild key={href} className="resource-tool">
-          <a href={href}><Icon size={22}/><div><h3>{name}</h3><p>{description}</p></div><ArrowRight size={16}/></a>
+        {related.map(({name, href, description, icon:Icon, hue}) => <Card asChild key={href} className="resource-tool">
+          <a href={href}>
+            <span className="tool-symbol" style={{"--icon-hue":hue}} aria-hidden="true"><Icon size={21}/></span>
+            <div><h3>{name}</h3><p>{description}</p></div>
+            <ArrowRight size={16} aria-hidden="true"/>
+          </a>
         </Card>)}
       </div>
       <a className="resource-link" href="tools.html">All Tools <ArrowRight size={15}/></a>

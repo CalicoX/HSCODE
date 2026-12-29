@@ -147,8 +147,8 @@ for (const path of ["/", "/hts.html", "/schedule-b.html", "/tools.html"]) {
       await page.click("#chapters a")
       await expect(page).toHaveURL(/#how-to-use$/)
       await expect(page.locator("#how-to-use .hs-step")).toHaveCount(3)
-      await page.getByRole("tab", {name:"Tracking API"}).click()
-      await expect(page.locator('[role="tabpanel"]:visible')).toHaveCount(1)
+      await expect(page.locator("#solutions a[data-slot=card]")).toHaveCount(3)
+      await expect(page.getByRole("link", {name:"Tracking API",exact:true})).toHaveAttribute("href","https://www.17track.net/en/api")
       await page.click("#guide-lookup")
       await expect(page.locator("#query")).toBeFocused()
     }
@@ -849,22 +849,34 @@ test("only the expanded chapter control sticks to the bottom and releases at the
 })
 
 test("guide navigation follows the current section and stops before the FAQ", async ({page}) => {
-  for (const [path,width] of [["/",1280],["/hts.html",390],["/schedule-b.html",320]]) {
+  for (const [path,width] of [["/",1280],["/hts.html",768],["/",767],["/hts.html",390],["/schedule-b.html",320]]) {
     await page.setViewportSize({width,height:640})
     await page.goto(path)
     const bar = page.locator(".hs-guide-bar")
     const nav = page.getByRole("navigation", {name:"Lookup resources"})
-    await expect(nav).toHaveAttribute("data-variant", "line")
+    await expect(nav).toHaveAttribute("data-variant", "pill")
     await expect(bar).toHaveCSS("position","sticky")
-    await expect(bar).toHaveCSS("background-color","rgb(255, 255, 255)")
+    const desktop = width >= 768
+    if (desktop) {
+      await expect(bar).toHaveCSS("border-radius","999px")
+      expect(await bar.evaluate(el => getComputedStyle(el).backdropFilter || getComputedStyle(el).webkitBackdropFilter)).toContain("blur(")
+    } else {
+      await expect(bar).toHaveCSS("width",width + "px")
+      await expect(bar).toHaveCSS("background-color","rgb(255, 255, 255)")
+    }
     for (const id of ["how-to-use","solutions","partners","articles","free-tools"]) {
       const target = page.locator("#" + id)
       await scrollToOffset(target, 90)
       const link = nav.locator('[href="#' + id + '"]')
       await expect(link).toHaveAttribute("aria-current","location")
       await expect(link).toBeInViewport({ratio:0.99})
+      await expect(link).toHaveCSS("border-radius","999px")
+      await expect(link).toHaveCSS("background-color","rgb(0, 58, 155)")
+      await expect(link).toHaveCSS("color","rgb(255, 255, 255)")
       const head = await page.locator(".site-head").boundingBox()
-      expect((await bar.boundingBox()).y).toBeCloseTo(head.y + head.height,0)
+      const box = await bar.boundingBox()
+      expect(box.x + box.width / 2).toBeCloseTo(width / 2,0)
+      expect(box.y).toBeCloseTo(head.y + head.height + (desktop ? 12 : 0),0)
     }
     await scrollToOffset(page.locator(".hs-support"),0)
     await expect(bar).not.toBeInViewport()
@@ -913,75 +925,103 @@ test("resource headings and all three lookup steps stay centered", async ({page}
   }
 })
 
-test("the three shipping solutions support keyboard navigation, illustrations and relevant links", async ({page}) => {
-  for (const width of [1280,908,907,899,768,540,390,320]) {
+test("shipping solutions show three linked cards and scroll within the mobile viewport", async ({page, browserName}) => {
+  const products = [["Order Tracking","order-tracking"], ["Tracking API","api"], ["Returns","returns"]]
+  for (const width of [1280,959,768,767,540,390,320]) {
     await page.setViewportSize({width,height:800})
     await page.goto("/#solutions")
-    const tabs = page.locator("#solutions [role=tab]")
-    await expect(tabs).toHaveCount(3)
+    const grid = page.locator(".solution-grid")
+    const cards = grid.getByRole("link")
+    await expect(cards).toHaveCount(3)
     await page.evaluate(() => document.fonts.ready)
-    const lines = await tabs.first().evaluate(tab => {
-      const label = [...tab.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim())
-      const range = document.createRange()
-      range.selectNodeContents(label)
-      return range.getClientRects().length
-    })
-    expect(lines, "Order Tracking at " + width).toBe(1)
-    if (width < 768) {
-      const top = await tabs.locator(".solution-icon").evaluateAll(icons => icons.map(icon => icon.getBoundingClientRect().top))
-      expect(new Set(top).size).toBe(1)
-    }
-    await tabs.first().focus()
-    const illustrations = new Set()
-    for (const path of ["order-tracking","api","returns"]) {
-      const panel = page.getByRole("tabpanel")
-      await expect(panel).toHaveCount(1)
-      await expect(panel.getByRole("link")).toHaveAttribute("href","https://www.17track.net/en/"+path)
-      await expect(panel).not.toContainText(/0[1-3]\s*\/\s*03/)
-      const art = panel.locator("svg.solution-art")
-      await expect(art).toBeVisible()
+    const mobile = width < 768
+    expect(await grid.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(mobile)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+    const actions = await grid.locator(".solution-link").evaluateAll(links => links.map(el => el.getBoundingClientRect().top))
+    expect(new Set(actions).size).toBe(1)
+    await cards.first().focus()
+    for (const [i,[name,path]] of products.entries()) {
+      // macOS WebKit uses Option+Tab to include links in keyboard navigation.
+      if (i) await page.keyboard.press(browserName === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab")
+      const card = cards.nth(i)
+      await expect(card).toBeFocused()
+      await expect(card).toBeInViewport({ratio:.99})
+      await expect(card).toHaveAccessibleName(name)
+      await expect(card).toHaveAttribute("href","https://www.17track.net/en/"+path)
+      const art = card.locator("svg.solution-art")
       await expect(art).toHaveAttribute("aria-hidden","true")
-      const [picture, title] = await Promise.all([art.boundingBox(), panel.getByRole("heading").boundingBox()])
-      expect(picture.x + picture.width).toBeLessThan(title.x)
-      illustrations.add(await art.evaluate(svg => [...svg.querySelectorAll("path")].map(path => path.getAttribute("d")).join(" ")))
-      await page.keyboard.press(width < 768 ? "ArrowRight" : "ArrowDown")
+      const picture = await art.boundingBox()
+      const title = await card.getByRole("heading").boundingBox()
+      expect(picture.y + picture.height).toBeLessThan(title.y)
+      expect(picture.width / picture.height).toBeCloseTo(2)
+      if (mobile) expect((await card.boundingBox()).width).toBeGreaterThanOrEqual(260)
     }
-    expect(illustrations.size).toBe(3)
-    await expect(tabs.first()).toHaveAttribute("aria-selected","true")
+    if (mobile) {
+      await grid.evaluate(el => el.scrollTo({left:0,behavior:"instant"}))
+      await expect(cards.first()).toBeInViewport({ratio:.99})
+    }
   }
 })
 
-test("solution selection slides along the tab list and respects reduced motion", async ({page}) => {
-  for (const width of [1224, 360]) {
-    await page.emulateMedia({reducedMotion:"no-preference"})
-    await page.setViewportSize({width, height:850})
-    await page.goto("/#solutions")
-    const tabs = page.locator(".solution-tabs")
-    const marker = tabs.locator(".solution-selection")
-    const height = (await tabs.boundingBox()).height
-    await tabs.getByRole("tab", {name:"Returns"}).click()
-    const slide = await marker.evaluate(el => {
-      const motion = el.getAnimations()[0]?.effect
-      if (!motion) return null
-      const start = new DOMMatrix(motion.getKeyframes()[0].transform)
-      return {x:start.e, y:start.f, easing:motion.getTiming().easing}
-    })
-    expect(slide).not.toBeNull()
-    expect(slide.easing).toContain("cubic-bezier")
-    expect(width >= 768 ? slide.y : slide.x).toBeLessThan(0)
-    expect(width >= 768 ? slide.x : slide.y).toBeCloseTo(0)
-    await tabs.getByRole("tab", {name:"Tracking API"}).click()
-    await marker.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
-    const selected = tabs.getByRole("tab", {selected:true})
-    await expect(selected).toHaveText("Tracking API")
-    expect(await marker.boundingBox()).toEqual(await selected.boundingBox())
-    expect((await tabs.boundingBox()).height).toBe(height)
-    await expect(tabs.getByRole("tabpanel")).toHaveCount(1)
-    await page.emulateMedia({reducedMotion:"reduce"})
-    await tabs.getByRole("tab", {name:"Order Tracking"}).click()
-    expect(await tabs.evaluate(el => el.getAnimations({subtree:true}).length)).toBe(0)
-    await expect(selected).toHaveText("Order Tracking")
+test("solution illustrations animate in view and respect reduced motion", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"no-preference"})
+  await page.setViewportSize({width:1280,height:850})
+  await page.goto("/")
+  const art = page.locator("svg.solution-art")
+  const animations = () => art.evaluateAll(svgs => svgs.map(el => el.getAnimations({subtree:true}).map(a => a.animationName)))
+  await expect(art).toHaveCount(3)
+  expect(await animations()).toEqual([[],[],[]])
+  await page.locator("#solutions").evaluate(el => el.scrollIntoView({behavior:"instant"}))
+  await expect.poll(animations).toEqual([
+    expect.arrayContaining(["delivery-draw","delivery-pulse"]),
+    expect.arrayContaining(["carrier-flow"]),
+    expect.arrayContaining(["exchange-choose","exchange-ripple"]),
+  ])
+  await page.emulateMedia({reducedMotion:"reduce"})
+  await expect.poll(animations).toEqual([[],[],[]])
+  await expect(page.locator(".order-update")).toHaveCSS("opacity","1")
+  await expect(page.locator(".response-status")).toHaveCSS("opacity","1")
+  await expect(page.locator(".return-actions")).toHaveCSS("opacity","1")
+  await page.setViewportSize({width:390,height:800})
+  await page.emulateMedia({reducedMotion:"no-preference"})
+  await art.last().evaluate(el => el.scrollIntoView({behavior:"instant",inline:"center",block:"center"}))
+  await expect.poll(animations).toEqual([[],[],expect.arrayContaining(["exchange-choose"])])
+})
+
+test("delivery bell swings around its top and settles inside the notification", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"no-preference"})
+  await page.goto("/#solutions")
+  const art = page.locator("#solutions .solution-art").first()
+  await expect(art).toHaveClass(/is-playing/)
+  const frames = await art.evaluate(async svg => {
+    const body = svg.querySelector(".update-bell path:last-child")
+    const animations = svg.getAnimations({subtree:true})
+    const ring = animations.find(a => a.animationName === "delivery-bell" && a.effect.target === body)
+    const {delay,duration} = ring.effect.getTiming()
+    const frames = []
+    for (const fraction of [0, .14, .38, .62, 1.1]) {
+      for (const a of animations) {
+        a.pause()
+        a.currentTime = delay + fraction * duration
+      }
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+      const matrix = svg.getScreenCTM().inverse().multiply(body.getScreenCTM())
+      const top = new DOMPoint(12,2).matrixTransform(matrix)
+      const rim = new DOMPoint(12,17).matrixTransform(matrix)
+      frames.push({x:top.x, y:top.y, swing:rim.x - top.x})
+    }
+    animations.forEach(a => a.finish())
+    return frames
+  })
+  for (const frame of frames) {
+    expect(frame.x).toBeCloseTo(frames[0].x, 2)
+    expect(frame.y).toBeCloseTo(frames[0].y, 2)
   }
+  expect(frames[1].swing * frames[2].swing).toBeLessThan(0)
+  expect(Math.abs(frames[3].swing)).toBeLessThan(Math.abs(frames[1].swing))
+  expect(frames[4].swing).toBeCloseTo(0, 2)
+  await art.hover()
+  await expect.poll(() => art.evaluate(el => el.getAnimations({subtree:true}).some(a => a.playState === "running"))).toBe(true)
 })
 
 test("cards keep flat hover states and compact partner spacing", async ({page}) => {
@@ -993,7 +1033,7 @@ test("cards keep flat hover states and compact partner spacing", async ({page}) 
     await expect(card).toHaveCSS("border-color",border)
     await expect(card).toHaveCSS("box-shadow","none")
   }
-  for (const selector of [".chapter-card", ".solution-tabs", ".solution-tabs [aria-selected=false]",
+  for (const selector of [".chapter-card", ".solution-card",
     ".article-card", ".resource-tool"]) {
     await checkHover(page.locator(selector).first())
   }
@@ -1008,13 +1048,13 @@ test("cards keep flat hover states and compact partner spacing", async ({page}) 
   }
   await expect(page.locator(".resource-tool").first()).toHaveCSS("padding", "12px 14px")
   await expect(page.locator(".article-card h3").first()).toHaveCSS("padding", "12px 14px 10px")
-  const selected = page.locator(".solution-tabs [aria-selected=true]")
-  const marker = selected.locator(".solution-selection")
-  await expect(marker).toHaveCSS("box-shadow", /0px 1px 2px/)
-  await page.getByRole("tab", {name:"Tracking API"}).click()
-  await expect(selected).toHaveText("Tracking API")
-  await expect(marker).toHaveCSS("box-shadow", /0px 1px 2px/)
-  await expect(page.getByRole("tab", {name:"Order Tracking"})).toHaveCSS("box-shadow","none")
+  const symbols = page.locator(".resource-tool .tool-symbol")
+  await expect(symbols).toHaveCount(3)
+  for (const symbol of await symbols.all()) {
+    await expect(symbol).toHaveCSS("background-image",/linear-gradient/)
+    await expect(symbol).toHaveCSS("box-shadow","none")
+    await expect(symbol.locator("svg")).toHaveCSS("color","rgb(255, 255, 255)")
+  }
   await page.goto("/tools.html")
   await checkHover(page.locator(".tl-card").first())
 })
