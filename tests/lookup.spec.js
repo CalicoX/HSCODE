@@ -802,12 +802,17 @@ async function scrollToOffset(locator, top) {
   }, top)
 }
 
-test("collapsed chapters show three rows across grid breakpoints", async ({page}) => {
+test("chapters have a centered heading above the guide link and three collapsed rows", async ({page}) => {
   await page.goto("/")
   const cards = page.locator(".chapter-card")
-  for (const [width, columns] of [[1440,4],[1224,3],[960,2],[390,1],[1280,4]]) {
+  for (const [width, columns] of [[1440,4],[1224,3],[960,2],[566,1],[390,1],[1280,4]]) {
     await page.setViewportSize({width,height:820})
     await expect(cards).toHaveCount(columns * 3)
+    const [heading, link] = await page.locator("#chapters .zip-section-head > *").evaluateAll(
+      nodes => nodes.map(node => node.getBoundingClientRect().toJSON()))
+    expect(heading.x + heading.width / 2).toBeCloseTo(width / 2, 0)
+    expect(link.x + link.width / 2).toBeCloseTo(width / 2, 0)
+    expect(link.y - (heading.y + heading.height)).toBeCloseTo(10, 0)
     const rows = await cards.evaluateAll(nodes => new Set(nodes.map(card => card.offsetTop)).size)
     expect(rows).toBe(3)
   }
@@ -849,7 +854,7 @@ test("only the expanded chapter control sticks to the bottom and releases at the
 })
 
 test("guide navigation follows the current section and stops before the FAQ", async ({page}) => {
-  for (const [path,width] of [["/",1280],["/hts.html",768],["/",767],["/hts.html",390],["/schedule-b.html",320]]) {
+  for (const [path,width] of [["/",1280],["/hts.html",768],["/",767],["/",565],["/hts.html",390],["/schedule-b.html",320]]) {
     await page.setViewportSize({width,height:640})
     await page.goto(path)
     const bar = page.locator(".hs-guide-bar")
@@ -873,6 +878,17 @@ test("guide navigation follows the current section and stops before the FAQ", as
       await expect(link).toHaveCSS("border-radius","999px")
       await expect(link).toHaveCSS("background-color","rgb(0, 58, 155)")
       await expect(link).toHaveCSS("color","rgb(255, 255, 255)")
+      await expect(link).toHaveCSS("background-image",desktop ? /radial-gradient/ : "none")
+      await expect(link).toHaveCSS("box-shadow",desktop ? /inset/ : "none")
+      if (!desktop) {
+        await expect.poll(() => link.evaluate(tab => {
+          const list = tab.parentElement
+          const item = tab.getBoundingClientRect()
+          const offset = item.left + item.width / 2 - window.innerWidth / 2
+          const target = Math.min(list.scrollWidth - list.clientWidth, Math.max(0, list.scrollLeft + offset))
+          return Math.abs(list.scrollLeft - target)
+        })).toBeLessThan(1.5)
+      }
       const head = await page.locator(".site-head").boundingBox()
       const box = await bar.boundingBox()
       expect(box.x + box.width / 2).toBeCloseTo(width / 2,0)
@@ -884,7 +900,7 @@ test("guide navigation follows the current section and stops before the FAQ", as
 })
 
 test("resource headings and all three lookup steps stay centered", async ({page}) => {
-  for (const [path, width] of [["/",1224], ["/hts.html",950], ["/schedule-b.html",768], ["/",390], ["/schedule-b.html",320]]) {
+  for (const [path, width] of [["/",1440], ["/",1280], ["/hts.html",950], ["/schedule-b.html",768], ["/",390], ["/schedule-b.html",320]]) {
     await page.setViewportSize({width,height:820})
     await page.goto(path)
     const headings = page.locator(".resource h2")
@@ -914,13 +930,19 @@ test("resource headings and all three lookup steps stay centered", async ({page}
       expect(offset).toBeCloseTo(0, 0)
       expect(gap).toBeCloseTo(20, 0)
     }
+    const gap = width >= 768 ? Math.min(128, Math.max(112,width * .09)) : 88
     const [first, ...spacing] = await page.locator(".hs-guide-tabs .resource").evaluateAll(sections =>
-      sections.map(section => parseFloat(getComputedStyle(section).paddingTop)))
-    expect(first).toBe(width >= 768 ? 64 : 48)
-    for (const space of spacing) {
-      expect(space).toBeGreaterThanOrEqual(width >= 768 ? 80 : 64)
-      expect(space).toBeLessThanOrEqual(width >= 768 ? 96 : 64)
-    }
+      sections.map(section => {
+        const previous = section.previousElementSibling
+        // Measure the visible card edge, excluding the scroll area's focus padding.
+        const edge = previous.querySelector(".solution-card") || previous
+        return section.querySelector("h2").getBoundingClientRect().top - edge.getBoundingClientRect().bottom
+      }))
+    expect(first).toBeCloseTo(width >= 768 ? 80 : 64, 0)
+    for (const space of spacing) expect(space).toBeCloseTo(gap, 0)
+    const faqGap = await page.locator(".hs-faq").evaluate(el =>
+      el.getBoundingClientRect().top - document.getElementById("free-tools").getBoundingClientRect().bottom)
+    expect(faqGap).toBeCloseTo(gap, 0)
     await expect(page.locator("#free-tools .resource-grid")).toHaveCSS("margin-top", width >= 768 ? "32px" : "24px")
   }
 })
@@ -1051,7 +1073,11 @@ test("cards keep flat hover states and compact partner spacing", async ({page}) 
   const symbols = page.locator(".resource-tool .tool-symbol")
   await expect(symbols).toHaveCount(3)
   for (const symbol of await symbols.all()) {
-    await expect(symbol).toHaveCSS("background-image",/linear-gradient/)
+    await expect(symbol).toHaveCSS("background-image",/linear-gradient.*linear-gradient/)
+    await expect(symbol).toHaveCSS("background-clip","padding-box, border-box")
+    await expect(symbol).toHaveCSS("border-width","1px")
+    await expect(symbol).toHaveCSS("width","38px")
+    await expect(symbol).toHaveCSS("height","38px")
     await expect(symbol).toHaveCSS("box-shadow","none")
     await expect(symbol.locator("svg")).toHaveCSS("color","rgb(255, 255, 255)")
   }

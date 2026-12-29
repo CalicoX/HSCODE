@@ -821,13 +821,21 @@
 }
 .cp-empty{margin:16px 0 0;font-size:13.5px;line-height:1.7;color:var(--muted)}
 
-/* Only one section owns the whitespace at each transition. */
-#chapters{padding-top:44px}
+/* Split the spacing evenly across changes in background color. */
+#main{--hs-section-gap:clamp(112px,9vw,128px)}
+@media(max-width:767px){
+  #main{--hs-section-gap:88px}
+}
+#chapters{padding-block:calc(var(--hs-section-gap) / 2) 0}
+#chapters .zip-section-head{
+  flex-direction:column;align-items:center;gap:10px;text-align:center;
+}
 
 /* Keep the FAQ and tracking link together in one full-width band. */
 .hs-support{
   display:grid;grid-template-columns:minmax(0,1fr);gap:32px;
-  margin-top:44px;padding:44px max(var(--pad),calc((100% - var(--shell))/2 + var(--pad)));
+  margin-top:calc(var(--hs-section-gap) / 2);
+  padding:calc(var(--hs-section-gap) / 2) max(var(--pad),calc((100% - var(--shell))/2 + var(--pad)));
   background:var(--canvas);
 }
 .hs-faq{scroll-margin-top:calc(var(--head-h) + 16px)}
@@ -858,7 +866,7 @@
 }
 @media (max-width:599px){
   .hs-example-buttons{order:1;flex-basis:100%;gap:5px}
-  .hs-support{margin-top:32px;padding-block:32px;gap:24px}
+  .hs-support{gap:24px}
 }
 @container (max-width:350px){
   .hs-panel-copy{padding:12px 16px 22px}
@@ -930,7 +938,6 @@
 @media (max-width:559px){
   .hs-hero-inner{padding-top:16px;padding-bottom:24px}
   .hs-hero h1{font-size:28px;line-height:1.12}
-  #chapters{padding-top:32px}
   .chapter-grid{gap:8px;margin-top:18px}
   .chapter-card{padding:10px 12px}
   .hs-refine .hs-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
@@ -939,7 +946,6 @@
   .hs-cand,.hs-refine,.chapter-panel,.cp-answer{padding:16px}
   .hs-step-head{flex-wrap:wrap;gap:4px 10px}
   .hs-step-hint{margin-left:auto}
-  .hs-section .zip-section-head{flex-direction:column;align-items:flex-start;gap:10px}
   .hs-section .zip-section-head a{font-size:15px}
 }
 @media (max-width:369px){

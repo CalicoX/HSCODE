@@ -13,6 +13,16 @@ const sections = [
   ["free-tools", "Free tools", LayoutGrid],
 ]
 
+function centerTab(tab) {
+  const list = tab.parentElement
+  if (list.scrollWidth <= list.clientWidth) return
+  const item = tab.getBoundingClientRect()
+  const viewport = list.getBoundingClientRect()
+  // Scroll only the nav. The browser clamps the first and last items to its edges.
+  const offset = item.left + item.width / 2 - viewport.left - viewport.width / 2
+  list.scrollTo({left:list.scrollLeft + offset})
+}
+
 function GuideNav() {
   const bar = useRef(null)
   const [current, setCurrent] = useState(sections[0][0])
@@ -38,24 +48,17 @@ function GuideNav() {
   }, [])
   useLayoutEffect(() => {
     const list = bar.current.firstElementChild
-    function reveal() {
-      const active = list.querySelector("[aria-current]")
-      if (list.scrollWidth <= list.clientWidth) return
-      const a = active.getBoundingClientRect()
-      const b = list.getBoundingClientRect()
-      if (a.left < b.left + 16 || a.right > b.right - 16) {
-        list.scrollBy({left: (a.left + a.right - b.left - b.right) / 2})
-      }
-    }
-    reveal()
-    const observer = new ResizeObserver(reveal)
+    const active = list.querySelector("[aria-current]")
+    const observer = new ResizeObserver(() => centerTab(active))
     observer.observe(list)
+    observer.observe(active)
     return () => observer.disconnect()
   }, [current])
   return <div className="hs-guide-bar" ref={bar}>
     <nav aria-label="Lookup resources" className="hs-tabs" data-variant="pill">
       {sections.map(([id, label, Icon]) =>
-        <a className="hs-tab" key={id} href={"#" + id} aria-current={current === id ? "location" : undefined}>
+        <a className="hs-tab" key={id} href={"#" + id} aria-current={current === id ? "location" : undefined}
+          onClick={event => centerTab(event.currentTarget)}>
           <Icon size={16} aria-hidden="true"/><span data-label={label}>{label}</span>
         </a>)}
     </nav>
@@ -171,9 +174,11 @@ export function Guide({ page }) {
     <section className="shell resource" id="free-tools">
       <h2>More Free Tools</h2>
       <div className="resource-grid">
-        {related.map(({name, href, description, icon:Icon, hue}) => <Card asChild key={href} className="resource-tool">
+        {related.map(({name, href, description, icon:Icon, iconStart, iconEnd}) => <Card asChild key={href} className="resource-tool">
           <a href={href}>
-            <span className="tool-symbol" style={{"--icon-hue":hue}} aria-hidden="true"><Icon size={21}/></span>
+            <span className="tool-symbol" style={{"--icon-start":iconStart, "--icon-end":iconEnd}} aria-hidden="true">
+              <Icon size={21}/>
+            </span>
             <div><h3>{name}</h3><p>{description}</p></div>
             <ArrowRight size={16} aria-hidden="true"/>
           </a>
