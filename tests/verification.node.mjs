@@ -3,6 +3,30 @@ import { createServer } from "node:http"
 import { once } from "node:events"
 import { test } from "node:test"
 import { createVerification } from "../scripts/verification.mjs"
+import batchCopy from "../api/batch-copy.js"
+
+test("Vercel accepts a Web Request, issues a secure cookie and challenges the second copy", async () => {
+  const origin = "https://lookup.example.com"
+  const headers = new Headers({ origin, "Content-Type":"application/json", "x-vercel-forwarded-for":"192.0.2.1" })
+  const send = (body = '{"action":"copy"}') => batchCopy.fetch(new Request(origin + "/api/batch-copy", {
+    method:"POST", headers, body,
+  }))
+  const first = await send()
+  assert.equal(first.status, 200)
+  assert.equal(first.headers.get("cache-control"), "no-store")
+  assert.deepEqual(await first.json(), {allowed:true})
+  const cookie = first.headers.get("set-cookie")
+  assert.match(cookie, /HttpOnly; SameSite=Strict; Max-Age=1800; Secure/)
+  headers.set("Cookie", cookie.split(";")[0])
+  const challenge = await (await send()).json()
+  assert.equal(challenge.allowed, false)
+  assert.match(challenge.image, /^data:image\/svg\+xml;base64,/)
+  assert.ok(challenge.id)
+  assert.equal((await send("x".repeat(513))).status, 413)
+  assert.equal((await send("bad input")).status, 400)
+  headers.set("Origin", "https://other.example.com")
+  assert.equal((await send()).status, 403)
+})
 
 async function session(t) {
   let now = 0

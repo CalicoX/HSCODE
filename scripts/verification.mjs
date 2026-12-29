@@ -12,7 +12,7 @@ function createImage() {
 }
 
 // A single process owns the counters. The client never receives the expected text.
-export function createVerification(issue = createImage, now = Date.now) {
+export function createVerificationHandler(issue = createImage, now = Date.now) {
   const sessions = new Map()
   const attempts = new Map()
   function prune(store, cutoff) {
@@ -21,36 +21,37 @@ export function createVerification(issue = createImage, now = Date.now) {
       store.delete(key)
     }
   }
-  return async function verify(req, res) {
-    function send(status, body) {
-      res.writeHead(status, {"Content-Type":"application/json", "Cache-Control":"no-store"})
-      res.end(JSON.stringify(body))
+  return async function verify({method, headers, body, ip, secure}) {
+    const responseHeaders = {"Cache-Control":"no-store"}
+    function send(status, data) {
+      return Response.json(data, {status, headers:responseHeaders})
     }
-    if (req.method !== "POST" || req.headers["content-type"] !== "application/json" ||
-        (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host)) return send(403, {})
+    if (method !== "POST" || headers["content-type"] !== "application/json") return send(403, {})
+    if (headers.origin && !["https://" + headers.host, "http://" + headers.host].includes(headers.origin)) return send(403, {})
     const time = now()
     prune(sessions, time)
     prune(attempts, time)
-    const ip = req.socket.remoteAddress
     if (!attempts.has(ip)) attempts.set(ip, { count:0, expires:time + 60_000 })
     if (++attempts.get(ip).count > 30) return send(429, {})
-    let raw = ""
-    for await (const part of req) {
-      raw += part
-      if (raw.length > 512) return send(413, {})
+    const parts = []
+    let size = 0
+    for await (const part of body || []) {
+      size += part.byteLength
+      if (size > 512) return send(413, {})
+      parts.push(part)
     }
     let input
-    try { input = JSON.parse(raw) } catch { return send(400, {}) }
+    try { input = JSON.parse(Buffer.concat(parts).toString("utf8")) } catch { return send(400, {}) }
     if (!["copy", "refresh", "answer"].includes(input?.action)) return send(400, {})
-    let id = req.headers.cookie?.match(/(?:^|;\s*)lookup_copy=([a-f0-9]{48})(?:;|$)/)?.[1]
+    let id = headers.cookie?.match(/(?:^|;\s*)lookup_copy=([a-f0-9]{48})(?:;|$)/)?.[1]
     let session = sessions.get(id)
     if (!session) {
       if (sessions.size >= 5000) return send(429, {})
       id = randomBytes(24).toString("hex")
       session = { expires:time + sessionLife, due:input.action !== "copy" }
       sessions.set(id, session)
-      res.setHeader("Set-Cookie", "lookup_copy=" + id + "; Path=/api/; HttpOnly; SameSite=Strict; Max-Age=1800" +
-        (req.socket.encrypted || req.headers.origin?.startsWith("https://") ? "; Secure" : ""))
+      responseHeaders["Set-Cookie"] = "lookup_copy=" + id + "; Path=/api/; HttpOnly; SameSite=Strict; Max-Age=1800" +
+        (secure ? "; Secure" : "")
     }
     if (!session.due && input.action === "copy") {
       session.due = true
@@ -67,6 +68,18 @@ export function createVerification(issue = createImage, now = Date.now) {
     const {answer, image} = issue()
     const nonce = randomBytes(16).toString("hex")
     session.challenge = { answer, id:nonce, expires:time + challengeLife }
-    send(200, { allowed:false, id:nonce, image, retry:input.action === "answer" })
+    return send(200, { allowed:false, id:nonce, image, retry:input.action === "answer" })
+  }
+}
+
+export function createVerification(issue, now) {
+  const verify = createVerificationHandler(issue, now)
+  return async (req, res) => {
+    const response = await verify({
+      method:req.method, headers:req.headers, body:req, ip:req.socket.remoteAddress,
+      secure:req.socket.encrypted || req.headers.origin?.startsWith("https://"),
+    })
+    res.writeHead(response.status, Object.fromEntries(response.headers))
+    res.end(await response.text())
   }
 }
