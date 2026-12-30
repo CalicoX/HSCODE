@@ -26,6 +26,7 @@ function ClassificationMenu() {
   ]
   // Keep the upward menu clear of the sticky header on a scrolled page.
   const trigger = useRef(null)
+  const pointerActivation = useRef(false)
   function changeOpen(next) {
     setOpen(next)
     if (!next) return
@@ -37,8 +38,18 @@ function ClassificationMenu() {
   // release. Wait for the completed click and leave keyboard handling to Radix.
   return <DropdownMenu modal={false} open={open} onOpenChange={changeOpen}>
     <DropdownMenuTrigger asChild
-      onPointerDown={event => { if (event.button === 0 && !event.ctrlKey) event.preventDefault() }}
-      onClick={event => { if (!event.ctrlKey) changeOpen(!open) }}>
+      onPointerDown={event => {
+        pointerActivation.current = event.button === 0 && !event.ctrlKey
+        if (pointerActivation.current) event.preventDefault()
+      }}
+      onClick={event => {
+        // Radix opens the menu for keyboard activation. Only mirror completed
+        // pointer clicks here so Enter and Space are not toggled closed again.
+        const fromPointer = pointerActivation.current || event.detail > 0
+        pointerActivation.current = false
+        if (!fromPointer || event.ctrlKey) return
+        changeOpen(!open)
+      }}>
       <Button ref={trigger} variant="ghost" className="classification-trigger"
         aria-label={movement ? undefined : "U.S. classification"}>
         <ArrowLeftRight aria-hidden="true" />

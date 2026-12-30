@@ -47,7 +47,7 @@ function Tracking({ id, paint }) {
       <rect x="216" y="72" width="158" height="46" rx="11" fill="white"/>
       <circle cx="239" cy="95" r="15" fill="#fff1df"/>
       <Bell className="update-bell" x="230" y="86" size={18} overflow="visible" color="#ff8215" fill="#ff8215"/>
-      <text x="262" y="91" fontSize="10" fontWeight="500" fill="#657998">Order #1048</text>
+      <text x="262" y="91" fontSize="11" fontWeight="500" fill="#657998">Order #1048</text>
       <text x="262" y="107" fontSize="13" fontWeight="650">Out for delivery</text>
     </g>
   </>
