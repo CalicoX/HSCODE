@@ -12,7 +12,7 @@ function Table({
     >
       <table
         data-slot="table"
-        className={cn(className)}
+        className={cn("w-full caption-bottom text-sm", className)}
         {...props}
       />
     </div>

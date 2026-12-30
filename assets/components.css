@@ -61,6 +61,9 @@
   margin-top:6px;padding:12px 0 calc(12px + env(safe-area-inset-bottom, 0px));
   background:linear-gradient(to bottom,transparent,var(--white) 12px);
 }
+/* Keep enough flow after the last expanded row for the sticky control to stay
+   viewport-aligned before it releases naturally at the list end. */
+.chapter-browser:has(#chapter-controls > [aria-expanded="true"]) #chapter-controls{margin-top:34px}
 .chapter-browser .chapter-grid button{scroll-margin-bottom:calc(60px + env(safe-area-inset-bottom, 0px))}
 /* The anchor offset includes the header border and the floating gap. */
 #guide-tabs{margin-top:calc(var(--hs-section-gap) / 2)}

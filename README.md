@@ -13,6 +13,8 @@ npm run dev
 
 The server listens on 127.0.0.1 port 4180. Set PORT to change it. Refresh the browser after editing. The development server watches the React bundle. Restart after regenerating reference data.
 
+The build compiles the Tailwind CSS entrypoint at `src/styles/tailwind.css` before bundling the React UI. The generated `assets/tailwind.css` file is intentionally ignored because it is recreated by every build.
+
 ```sh
 npm run build
 npx playwright install chromium
@@ -41,6 +43,6 @@ Run `vercel build --prod` to check the deployment output. Verify that `.vercel/o
 
 - [Catalog](src/catalog.jsx) renders the editor immediately. A failed reference request offers a retry without discarding the draft. [Lookup](src/lookup.jsx) coordinates the editor, file handling, progress and chapter browser. Direction changes transfer the draft in session storage when available.
 - [Matcher](assets/app.js) and [row resolution](src/lib/queries.js) combine catalog titles, local annotations and selected codes. See [data and limitations](docs/data.md).
-- [Resources](src/guide.jsx) shares the guide, business solutions, partner links, articles and [tool list](src/tools.js) across all lookups. [Local shadcn/ui components](src/components/ui/) use the existing design system, Radix and Lucide.
+- [Resources](src/guide.jsx) shares the guide, business solutions, partner links, articles and [tool list](src/tools.js) across all lookups. [Local shadcn/ui components](src/components/ui/) use Tailwind utilities with the existing design system, Radix and Lucide. The semantic CSS layer remains in `assets/*.css` so the existing visual system stays unchanged while components are migrated incrementally.
 - [Server](server.mjs) and [verification](scripts/verification.mjs) use a 30-minute HttpOnly session cookie, a two-minute challenge, an attempt limit and single-process memory. The endpoint receives the action and challenge fields only. For a multi-instance deployment, move the state and limits into a shared service. The browser receives public data, so this check only controls the batch-copy action.
 - [Phase-one checklist](docs/phase-1-review.md) lists the PDF requirements, local checks and deployment assumptions.

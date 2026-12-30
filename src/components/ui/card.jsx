@@ -10,7 +10,7 @@ function Card({
   return (
     <Comp
       data-slot="card"
-      className={cn(className)}
+      className={cn("group", className)}
       {...props}
     />
   )

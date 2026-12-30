@@ -7,7 +7,7 @@ function Textarea({
   return (
     <textarea
       data-slot="textarea"
-      className={cn("hs-textarea", className)}
+      className={cn("hs-textarea block w-full resize-none", className)}
       {...props}
     />
   )
