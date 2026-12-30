@@ -4,7 +4,7 @@ import { Slot } from "radix-ui"
 
 // Keep the semantic site classes for the established visual system while
 // using Tailwind utilities for the shared shadcn button contract.
-const buttonVariants = cva("inline-flex items-center justify-center whitespace-nowrap select-none transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50", {
+const buttonVariants = cva("focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50", {
   variants: {
     variant: {
       default: "btn btn-primary",
@@ -13,7 +13,9 @@ const buttonVariants = cva("inline-flex items-center justify-center whitespace-n
       link: "hs-toggle",
       plain: "",
     },
-    size: { default: "h-10 px-4", sm: "btn-sm h-9 px-3 text-sm", lg: "btn-lg h-11 px-8" },
+    // Size is still owned by the site's existing button classes. This keeps
+    // plain shadcn buttons such as example chips at their original height.
+    size: { default: "", sm: "btn-sm", lg: "btn-lg" },
   },
   defaultVariants: { variant: "default", size: "default" },
 })

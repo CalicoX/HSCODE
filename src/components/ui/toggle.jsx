@@ -2,7 +2,7 @@ import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils"
 import { Toggle as TogglePrimitive } from "radix-ui"
 
-const toggleVariants = cva("hs-chip inline-flex items-center justify-center whitespace-nowrap select-none transition-colors")
+const toggleVariants = cva("hs-chip focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50")
 
 function Toggle({
   className,
