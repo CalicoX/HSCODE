@@ -96,9 +96,20 @@
   align-items:center;gap:clamp(28px,4vw,56px);
 }
 .hs-hero-copy{min-width:0;position:relative;z-index:2}
+.hs-breadcrumb{margin-bottom:16px;font-size:14px;line-height:24px}
+.hs-breadcrumb ol{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px}
+.hs-breadcrumb li{display:flex;align-items:center;gap:inherit}
+.hs-breadcrumb li + li::before{
+  content:"";flex:none;width:14px;height:14px;opacity:.52;
+  background:url("nav/chevron-right.svg") center/contain no-repeat;
+}
+.hs-breadcrumb a{color:var(--brand-line);text-decoration:none}
+.hs-breadcrumb a:is(:hover,:focus-visible){color:var(--white);text-decoration:underline;text-underline-offset:4px}
+.hs-breadcrumb a:focus-visible{outline:2px solid currentColor;outline-offset:2px;filter:none}
+.hs-breadcrumb [aria-current="page"]{font-weight:500}
 @media (min-width:1024px){
-  /* Anchor the title to the ad's top edge so validation cannot move the form. */
-  .hs-hero-copy{align-self:start;margin-top:64px}
+  /* Fit the breadcrumb into the existing 64px above the title. */
+  .hs-hero-copy{align-self:start;margin-top:24px}
   [data-page="schedule-b"] .hs-hero .zip-globe{
     mask-image:linear-gradient(90deg,transparent 46%,#000 59%),
       linear-gradient(112deg,#0008 32%,#000 50%,#0008 68%);
@@ -955,6 +966,8 @@
   }
   .hs-hero-inner{grid-template-columns:minmax(0,1fr);gap:32px}
   .hs-hero .hero-ad{display:none}
+  .hs-breadcrumb{margin-bottom:10px;font-size:13px}
+  .hs-breadcrumb ol{justify-content:center}
   .hs-hero h1{font-size:40px;text-align:center}
   .hs-tool,.hs-ad,.hs-ad .banner-ad{margin-inline:auto}
   .hs-cands{grid-template-columns:minmax(0,1fr)}
@@ -1000,6 +1013,8 @@
   .hs-hero .zip-globe{right:-39vw}
   [data-page="schedule-b"] .hs-hero .zip-globe{right:-46vw}
   .hs-hero-inner{padding-top:16px;padding-bottom:24px}
+  .hs-breadcrumb{margin-bottom:8px;font-size:12px}
+  .hs-breadcrumb ol{column-gap:4px}
   .hs-hero h1{font-size:28px;line-height:1.12}
   .chapter-grid{gap:8px;margin-top:18px}
   .chapter-card{padding:10px 12px}

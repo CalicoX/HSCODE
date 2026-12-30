@@ -333,6 +333,11 @@ test("one editor surface aligns with the heading and rounded controls without an
   for (const path of ["/", "/hts.html", "/schedule-b.html"]) {
     await page.goto(path)
     const editor = page.locator(".hs-input-wrap")
+    const breadcrumb = page.getByRole("navigation", {name:"Breadcrumb"})
+    const heading = page.locator("#page-title")
+    await expect(breadcrumb.getByRole("link", {name:"Home"})).toHaveAttribute("href", "https://www.17track.net/en")
+    await expect(breadcrumb.getByRole("link", {name:"Tools"})).toHaveAttribute("href", "tools.html")
+    await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText(await heading.textContent())
     for (const width of [320, 390, 668, 767, 768, 959, 1023, 1024, 1440]) {
       await page.setViewportSize({width, height: 840})
       await page.locator("#query").focus()
@@ -346,14 +351,20 @@ test("one editor surface aligns with the heading and rounded controls without an
       await expect(page.locator('#lookup-root [data-slot="card"]')).toHaveCount(0)
       await expect(page.locator("#search-form")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)")
       expect(field).toEqual(form)
-      const heading = page.locator("#page-title")
+      const first = await breadcrumb.getByRole("link").first().boundingBox()
+      const current = await breadcrumb.locator('[aria-current="page"]').boundingBox()
+      const title = await heading.boundingBox()
+      expect(first.y).toBeCloseTo(current.y)
+      expect(current.y + current.height).toBeLessThan(title.y)
       if (width < 1024) {
         await expect(heading).toHaveCSS("text-align", "center")
-        for (const box of [field, await heading.boundingBox(), await page.locator(".banner-ad").boundingBox()]) {
+        expect((first.x + current.x + current.width) / 2).toBeCloseTo(width / 2, 1)
+        for (const box of [field, title, await page.locator(".banner-ad").boundingBox()]) {
           expect(box.x + box.width / 2).toBeCloseTo(width / 2)
         }
       } else {
-        expect(field.x).toBeCloseTo((await heading.boundingBox()).x)
+        expect(first.x).toBeCloseTo(title.x)
+        expect(field.x).toBeCloseTo(title.x)
       }
       expect(field.x + radius).toBeCloseTo(direction.x + buttonRadius)
       expect(field.x + field.width - radius).toBeCloseTo(submit.x + submit.width - buttonRadius)
