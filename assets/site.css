@@ -78,7 +78,7 @@ button{font:inherit}
 .notice-msg{display:flex;align-items:flex-start;gap:8px;text-align:left;min-width:0}
 .notice-i{
   display:grid;place-items:center;flex:0 0 auto;width:15px;height:15px;margin-top:1px;
-  border:1px solid currentColor;border-radius:50%;font-size:9px;font-weight:700;
+  border:1px solid currentColor;border-radius:50%;font-size:11px;font-weight:700;
 }
 .notice a{color:inherit;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .notice a:hover{color:#333ccf}
@@ -295,7 +295,7 @@ button{font:inherit}
   color:var(--muted);font-size:12px;line-height:1.5;
 }
 .hero-ad{position:relative;overflow:hidden;align-items:stretch;justify-content:flex-start;padding:28px 24px;background:#071e4b;color:#fff;border:0}
-.ad-label{font-size:9px;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
+.ad-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
 .ad-brand{width:130px;height:22px;object-fit:contain;object-position:left;margin:24px 0 30px}
 .hero-ad h2{font-size:34px;line-height:1.14;color:#fff;letter-spacing:-.03em}
 .hero-ad p{margin-top:14px;font-size:14px;line-height:1.6;color:#becde7}
@@ -304,7 +304,7 @@ button{font:inherit}
 .ad-orbit::after{transform:rotate(50deg) scaleY(.65)}
 .ad-orbit svg{width:112px;height:112px;z-index:1}
 .hero-ad .ad-action{display:block;padding:13px;background:#ff941f;color:#132448;border-radius:6px;text-align:center;font-size:14px;font-weight:700;text-decoration:none;margin-top:auto}
-.ad-caption{margin-top:12px;text-align:center;font-size:10px;color:#a8bad8}
+.ad-caption{margin-top:12px;text-align:center;font-size:11px;color:#a8bad8}
 .banner-wrap{container-type:inline-size;min-width:0;margin-top:16px}
 .banner-ad{
   width:320px;height:50px;margin:0;
@@ -469,7 +469,7 @@ button{font:inherit}
   background:linear-gradient(160deg,#001c4d,#003a9b);border-radius:8px;color:#fff;
 }
 .side-cta::before{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:-65px;top:-45px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.23) 1px,transparent 1.6px) 0 0/7px 7px;transform:rotate(-18deg);mask-image:radial-gradient(circle at 40% 40%,#000 20%,transparent 72%);pointer-events:none}
-.side-cta .k{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.side-cta .k{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .side-cta .t{font-size:14.5px;font-weight:600;line-height:1.4}
 .side-cta .btn{background:#fff;color:var(--brand);border-color:#fff}
 .side-cta .btn:hover{background:#eef2fb;border-color:#eef2fb}
@@ -569,7 +569,7 @@ tr.is-match th:first-child{box-shadow:inset 2px 0 0 var(--brand)}
 .stat-row:last-child{border-bottom:0}
 .stat-row dt{font-size:12.5px;color:var(--muted);line-height:1.45;min-width:0}
 .stat-row dd{font-size:13.5px;font-weight:600;color:var(--ink);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.stat-foot{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);font-size:10.5px;line-height:1.55;color:var(--faint)}
+.stat-foot{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);font-size:11px;line-height:1.55;color:var(--faint)}
 .stat-foot span{display:block}
 
 /* ===== City directory ===== */
@@ -844,7 +844,7 @@ tr:target th,tr:target td{background:#e9f0ff}
 .site-footer-social-link span:before{font-size:16px;font-weight:700;color:#fff}
 .site-footer-social-link[data-social=fa-facebook] span:before{content:"f"}
 .site-footer-social-link[data-social=fa-twitter] span:before{content:"𝕏"}
-.site-footer-social-link[data-social=fa-wechat] span:before{content:"●●";font-size:10px}
+.site-footer-social-link[data-social=fa-wechat] span:before{content:"●●";font-size:11px}
 .site-footer-social-link[data-social=fa-weibo] span:before{content:"◎"}
 @media(min-width:641px) and (max-width:1100px){.footer_footer__FTcpD .site-footer-bottom-inner{flex-wrap:wrap;padding:20px 0}}
 
